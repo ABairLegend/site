@@ -5,11 +5,12 @@ pages_build_output_dir = "."
 [[d1_databases]]
 binding = "DB"
 database_name = "abairlegend"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "5b3b95b5-e9a0-422b-ab16-73478bff053f"
 migrations_dir = "d1/migrations"
 
-[[r2_buckets]]
-binding = "FILES"
-bucket_name = "abairlegend-homework"
+# R2 is not enabled on the account yet. Uncomment after enabling R2:
+# [[r2_buckets]]
+# binding = "FILES"
+# bucket_name = "abairlegend-homework"
 
 # Secret (not in this file): wrangler pages secret put SESSION_SECRET --project-name abairlegend-site

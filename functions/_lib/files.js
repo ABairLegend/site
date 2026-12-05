@@ -7,6 +7,7 @@ const MAX = 10 * 1024 * 1024;
 
 export async function uploadHomework(env, u, request) {
   requireUser(u);
+  if (!env.FILES) fail(503, "رفع الملفات لسه مش متفعّل");
   const hw = request.headers.get("x-homework-id") || "";
   const name = (decodeURIComponent(request.headers.get("x-filename") || "file") || "file").replace(/[^\w.\-]+/g, "_").slice(-80);
   const type = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
@@ -24,6 +25,7 @@ export async function uploadHomework(env, u, request) {
 
 export async function downloadFile(env, u, url) {
   requireUser(u);
+  if (!env.FILES) fail(503, "الملفات لسه مش متفعّلة");
   const key = url.searchParams.get("key") || "";
   const [owner, hw] = key.split("/");
   if (!owner || !hw || key.includes("..")) fail(400, "ملف غير صحيح");

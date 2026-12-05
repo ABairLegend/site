@@ -62,3 +62,6 @@ On `*.github.io`, or when `/api` does not answer, the site runs in demo mode (lo
 4. Student cannot read another student's profile/submissions, cannot read `exam_answer_keys`, cannot set `role` or `score`.
 5. Exam: start, submit, score is server-calculated; a second submit fails.
 6. Homework upload as student, download as the course teacher, 403 for another student.
+
+## Current deployment
+Pages project `abairlegend-site` (direct upload, https://abairlegend-site.pages.dev), D1 `abairlegend` (id in wrangler.toml), SESSION_SECRET set. R2 is not enabled yet: homework upload/download return 503 until the `FILES` binding exists. To redeploy: `wrangler pages deploy . --project-name abairlegend-site --branch main` from a copy without .git.
