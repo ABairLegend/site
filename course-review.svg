@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="مراجعة نهائية">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241a12"/>
+      <stop offset="1" stop-color="#0c0906"/>
+    </linearGradient>
+    <linearGradient id="ln6" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e2601a"/>
+      <stop offset="1" stop-color="#ffd270"/>
+    </linearGradient>
+    <radialGradient id="gl6" cx="50%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#f7b23b" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#f7b23b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid6" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0v36" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg6)"/>
+  <rect width="640" height="400" fill="url(#gl6)"/>
+  <rect width="640" height="400" fill="url(#grid6)"/>
+  <g fill="url(#ln6)" opacity=".9">
+    <rect x="120" y="270" width="34" height="70" rx="7"/>
+    <rect x="174" y="232" width="34" height="108" rx="7"/>
+    <rect x="228" y="196" width="34" height="144" rx="7"/>
+    <rect x="282" y="248" width="34" height="92" rx="7"/>
+    <rect x="336" y="164" width="34" height="176" rx="7"/>
+  </g>
+  <path d="M120 276 174 238 228 202 282 254 336 170 400 120" fill="none" stroke="#ffce8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>
+  <g fill="#ffce8a">
+    <circle cx="400" cy="120" r="6"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.4">
+    <circle cx="470" cy="120" r="42"/>
+    <circle cx="470" cy="120" r="62"/>
+  </g>
+  <g fill="#ffffff" font-family="Cairo, sans-serif" font-weight="700">
+    <text x="430" y="300" font-size="42" opacity=".14">Σ</text>
+    <text x="112" y="110" font-size="18" opacity=".25">المراجعة النهائية</text>
+    <text x="452" y="126" font-size="22" opacity=".28">99%</text>
+  </g>
+</svg>

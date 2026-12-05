@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="حساب المثلثات">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e2436"/>
+      <stop offset="1" stop-color="#071019"/>
+    </linearGradient>
+    <linearGradient id="ln2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7b23b"/>
+      <stop offset="1" stop-color="#e2601a"/>
+    </linearGradient>
+    <radialGradient id="gl2" cx="15%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#2aa79b" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#2aa79b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg2)"/>
+  <rect width="640" height="400" fill="url(#gl2)"/>
+  <rect width="640" height="400" fill="url(#grid2)"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="150" cy="120" r="66" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.6"/>
+    <circle cx="150" cy="120" r="38" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.4"/>
+    <path d="M150 120 202 88" stroke="#ffce8a" stroke-width="2.4"/>
+    <path d="M150 120h58" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.4"/>
+    <path d="M60 300c40-70 70 70 110 0s70 70 110 0 70 70 110 0 70 70 110 0" stroke="url(#ln2)" stroke-width="4"/>
+  </g>
+  <g fill="none" stroke="#f7b23b" stroke-opacity=".55" stroke-width="1.4">
+    <path d="M150 88a34 34 0 0 1 34 32"/>
+  </g>
+  <g fill="#ffffff" font-family="Cairo, sans-serif" font-weight="700">
+    <text x="440" y="120" font-size="30" opacity=".2">sin θ</text>
+    <text x="470" y="340" font-size="18" opacity=".3">360°</text>
+    <text x="120" y="230" font-size="18" opacity=".25">cos</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="الهندسة">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2030"/>
+      <stop offset="1" stop-color="#070f1a"/>
+    </linearGradient>
+    <linearGradient id="ln4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7d7"/>
+      <stop offset="1" stop-color="#2aa79b"/>
+    </linearGradient>
+    <radialGradient id="gl4" cx="20%" cy="90%" r="65%">
+      <stop offset="0" stop-color="#e2601a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#e2601a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#ffffff" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg4)"/>
+  <rect width="640" height="400" fill="url(#gl4)"/>
+  <rect width="640" height="400" fill="url(#grid4)"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="400" cy="200" r="120" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.6"/>
+    <path d="M300 300 420 116l120 184z" stroke="url(#ln4)" stroke-width="3"/>
+    <path d="M400 200 300 300M400 200l120 184M400 200l20-84" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.4"/>
+    <path d="M352 254a58 58 0 0 0 40 6" stroke="#f7b23b" stroke-width="2" opacity=".8"/>
+  </g>
+  <g fill="#6ee7d7">
+    <circle cx="420" cy="116" r="5"/>
+    <circle cx="300" cy="300" r="5"/>
+    <circle cx="540" cy="300" r="5"/>
+    <circle cx="400" cy="200" r="4" fill="#ffce8a"/>
+  </g>
+  <g fill="#ffffff" font-family="Cairo, sans-serif" font-weight="700">
+    <text x="150" y="110" font-size="20" opacity=".2">ABC</text>
+    <text x="470" y="240" font-size="16" opacity=".25">r</text>
+    <text x="120" y="340" font-size="16" opacity=".28">∠ 60°</text>
+  </g>
+</svg>

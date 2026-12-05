@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="التفاضل والتكامل">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1730"/>
+      <stop offset="1" stop-color="#0a0b16"/>
+    </linearGradient>
+    <linearGradient id="ln3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2601a"/>
+      <stop offset="1" stop-color="#ffb35c"/>
+    </linearGradient>
+    <linearGradient id="fill3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2601a" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#e2601a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gl3" cx="85%" cy="85%" r="65%">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg3)"/>
+  <rect width="640" height="400" fill="url(#gl3)"/>
+  <g stroke="#ffffff" stroke-opacity=".07">
+    <path d="M0 100h640M0 200h640M0 300h640"/>
+    <path d="M160 0v400M320 0v400M480 0v400"/>
+  </g>
+  <path d="M90 320c70 0 90-40 130-110s70-100 130-100 70 30 110 80v130z" fill="url(#fill3)"/>
+  <path d="M90 320c70 0 90-40 130-110s70-100 130-100 70 30 110 80" fill="none" stroke="url(#ln3)" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#ffce8a" stroke-width="2.4" stroke-linecap="round">
+    <path d="M90 320v-46"/>
+    <path d="M240 320v-58" opacity=".6"/>
+    <path d="M390 320v-70" opacity=".4"/>
+  </g>
+  <g fill="#ffffff" font-family="Cairo, sans-serif" font-weight="700">
+    <text x="470" y="110" font-size="44" opacity=".16">∫</text>
+    <text x="120" y="90" font-size="20" opacity=".22">f(x)</text>
+    <text x="490" y="340" font-size="16" opacity=".3">Δx → 0</text>
+  </g>
+</svg>

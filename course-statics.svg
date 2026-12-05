@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="الاستاتيكا">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131b2b"/>
+      <stop offset="1" stop-color="#080d16"/>
+    </linearGradient>
+    <linearGradient id="ln5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb35c"/>
+      <stop offset="1" stop-color="#e2601a"/>
+    </linearGradient>
+    <radialGradient id="gl5" cx="75%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg5)"/>
+  <rect width="640" height="400" fill="url(#gl5)"/>
+  <g stroke="#ffffff" stroke-opacity=".06">
+    <path d="M0 80h640M0 160h640M0 240h640M0 320h640"/>
+    <path d="M80 0v400M160 0v400M240 0v400M320 0v400M400 0v400M480 0v400M560 0v400"/>
+  </g>
+  <g stroke-linecap="round" fill="none">
+    <path d="M200 300 420 190" stroke="url(#ln5)" stroke-width="4"/>
+    <path d="M200 300 330 120" stroke="#6ea8ff" stroke-width="3.4"/>
+    <path d="M200 300 200 120" stroke="#f7b23b" stroke-width="3" opacity=".85"/>
+    <path d="M200 300 420 190 330 120" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.6" stroke-dasharray="6 7"/>
+  </g>
+  <g fill="none" stroke="#ffce8a" stroke-width="2.4" stroke-linecap="round">
+    <path d="m410 196 10-6M410 196l-4-11"/>
+    <path d="m322 126 8-8M322 126l-2-12"/>
+    <path d="M200 132l-6 10M200 132l6 10"/>
+  </g>
+  <circle cx="200" cy="300" r="7" fill="#ffffff"/>
+  <g fill="#ffffff" font-family="Cairo, sans-serif" font-weight="700">
+    <text x="430" y="170" font-size="18" opacity=".3">F₁</text>
+    <text x="336" y="108" font-size="18" opacity=".3">F₂</text>
+    <text x="170" y="108" font-size="18" opacity=".3">R</text>
+    <text x="120" y="360" font-size="15" opacity=".22">ΣF = 0</text>
+  </g>
+</svg>

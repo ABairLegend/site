@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="الجبر">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#122238"/>
+      <stop offset="1" stop-color="#080f1b"/>
+    </linearGradient>
+    <linearGradient id="ln1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb35c"/>
+      <stop offset="1" stop-color="#e2601a"/>
+    </linearGradient>
+    <radialGradient id="gl1" cx="80%" cy="10%" r="70%">
+      <stop offset="0" stop-color="#e2601a" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#e2601a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid1" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" fill="none" stroke="#ffffff" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg1)"/>
+  <rect width="640" height="400" fill="url(#gl1)"/>
+  <rect width="640" height="400" fill="url(#grid1)"/>
+  <g stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6">
+    <path d="M70 330V110M70 330h500"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M120 320C210 120 300 96 380 320" stroke="url(#ln1)" stroke-width="5"/>
+    <path d="M240 320C310 190 380 176 470 320" stroke="#f7b23b" stroke-width="3" stroke-dasharray="7 9" opacity=".85"/>
+  </g>
+  <g fill="#ffc98f">
+    <circle cx="120" cy="320" r="5"/>
+    <circle cx="380" cy="320" r="5"/>
+    <circle cx="250" cy="176" r="4" opacity=".8"/>
+  </g>
+  <g fill="#ffffff" font-family="Cairo, sans-serif" font-weight="700">
+    <text x="470" y="150" font-size="26" opacity=".16">y = ax² + bx + c</text>
+    <text x="96" y="96" font-size="20" opacity=".28">x²</text>
+    <text x="520" y="356" font-size="16" opacity=".35">x</text>
+  </g>
+</svg>
