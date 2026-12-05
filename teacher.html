@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-guard="teacher">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/db.js"></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -49,7 +51,7 @@
       </nav>
       <div class="site-header__actions">
         <span class="chip chip--success" style="height:34px">مدرس</span>
-        <a class="btn btn--ghost btn--sm" href="login.html">
+        <a class="btn btn--ghost btn--sm" href="login.html" data-logout>
           <svg class="icon"><use href="#i-logout"></use></svg>
           خروج
         </a>
@@ -60,7 +62,7 @@
     </div>
   </header>
 
-  <main id="main" class="page">
+  <main id="main" class="page"><div id="teacherRoot" hidden></div>
     <section class="dash-head">
       <div class="wrap dash-head__row">
         <div>
@@ -69,10 +71,10 @@
           <p>إدارة الكورسات، أكواد التفعيل، ومتابعة الطلاب والمساحة.</p>
         </div>
         <div class="dash-head__actions">
-          <a class="btn btn--primary btn--sm" href="teacher.html?tab=courses">
+          <button class="btn btn--primary btn--sm" type="button" id="newCourseBtn">
             <svg class="icon"><use href="#i-plus"></use></svg>
             كورس جديد
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -82,7 +84,8 @@
         <div class="teacher-tabs" role="tablist" aria-label="أقسام لوحة المدرس">
           <button class="tab is-active" type="button" data-tab="overview" role="tab">نظرة عامة</button>
           <button class="tab" type="button" data-tab="courses" role="tab">الكورسات</button>
-          <button class="tab" type="button" data-tab="codes" role="tab">أكواد التفعيل <span class="tab-badge">جديد</span></button>
+          <button class="tab" type="button" data-tab="codes" role="tab">أكواد التفعيل</button>
+          <button class="tab" type="button" data-tab="work" role="tab">الواجبات والامتحانات</button>
           <button class="tab" type="button" data-tab="storage" role="tab">المساحة والملفات</button>
         </div>
       </div>
@@ -94,19 +97,19 @@
             <div class="stats-grid" style="margin-bottom:18px">
               <div class="stat-card">
                 <span class="ico"><svg class="icon"><use href="#i-users"></use></svg></span>
-                <div><b>1,248</b><span>طالب مسجل</span></div>
+                <div><b id="tStatStudents">0</b><span>طالب مسجل</span></div>
               </div>
               <div class="stat-card">
                 <span class="ico ico--blue"><svg class="icon"><use href="#i-book"></use></svg></span>
-                <div><b>8</b><span>كورسات منشورة</span></div>
+                <div><b id="tStatCourses">0</b><span>كورسات منشورة</span></div>
               </div>
               <div class="stat-card">
                 <span class="ico ico--green"><svg class="icon"><use href="#i-tag"></use></svg></span>
-                <div><b>320</b><span>كود مستخدم</span></div>
+                <div><b id="tStatCodes">0</b><span>كود مستخدم</span></div>
               </div>
               <div class="stat-card">
-                <span class="ico ico--gold"><svg class="icon"><use href="#i-grid"></use></svg></span>
-                <div><b>3.4 / 10</b><span>جيجا مستخدمة</span></div>
+                <span class="ico ico--gold"><svg class="icon"><use href="#i-file"></use></svg></span>
+                <div><b id="tStatPending">0</b><span>واجب مستني تصحيح</span></div>
               </div>
             </div>
 
@@ -115,74 +118,31 @@
                 <div class="panel" id="students">
                   <div class="panel__head">
                     <h2>أحدث الطلاب</h2>
-                    <a href="#students">كل الطلاب <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
+                    <a href="#students" id="toggleAllStudents">كل الطلاب <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
                   </div>
                   <div class="table-wrap">
                     <table class="data">
                       <thead>
-                        <tr><th>الطالب</th><th>الصف</th><th>الكورس</th><th>تاريخ التسجيل</th><th>الحالة</th></tr>
+                        <tr><th>الطالب</th><th>الصف</th><th>الكورس</th><th>تاريخ التسجيل</th><th>الحالة</th><th></th></tr>
                       </thead>
-                      <tbody>
-                        <tr>
-                          <td>يوسف أحمد محمود</td><td>٣ ثانوي</td><td>التفاضل والتكامل</td><td>3 ديسمبر</td>
-                          <td><span class="tag tag--green">مفعّل</span></td>
-                        </tr>
-                        <tr>
-                          <td>سلمى محمد علي</td><td>٣ إعدادي</td><td>الجبر والهندسة</td><td>2 ديسمبر</td>
-                          <td><span class="tag tag--green">مفعّل</span></td>
-                        </tr>
-                        <tr>
-                          <td>عمر خالد حسن</td><td>١ ثانوي</td><td>حساب المثلثات</td><td>1 ديسمبر</td>
-                          <td><span class="tag tag--gold">معلّق</span></td>
-                        </tr>
-                        <tr>
-                          <td>نور الدين مصطفى</td><td>٢ ثانوي</td><td>الجبر</td><td>30 نوفمبر</td>
-                          <td><span class="tag tag--green">مفعّل</span></td>
-                        </tr>
-                      </tbody>
+                      <tbody id="studentsBody"></tbody>
                     </table>
                   </div>
                 </div>
 
                 <div class="panel">
                   <div class="panel__head"><h2>أفضل الكورسات</h2></div>
-                  <div class="progress-item">
-                    <div class="progress-item__top">
-                      <img src="assets/img/course-calculus.svg" alt="">
-                      <div><b>التفاضل والتكامل</b><span>312 طالب · 96% إتمام</span></div>
-                      <span class="pct">312</span>
-                    </div>
-                    <div class="bar"><i style="width:96%"></i></div>
-                  </div>
-                  <div class="progress-item">
-                    <div class="progress-item__top">
-                      <img src="assets/img/course-algebra.svg" alt="">
-                      <div><b>الجبر والهندسة</b><span>248 طالب · 81% إتمام</span></div>
-                      <span class="pct">248</span>
-                    </div>
-                    <div class="bar"><i style="width:81%"></i></div>
-                  </div>
+                  <div id="topCourses"></div>
                 </div>
               </div>
 
               <div class="dash-stack">
                 <div class="panel">
                   <div class="panel__head"><h2>تنبيهات</h2></div>
-                  <div class="list-row">
-                    <span class="ico" style="background:var(--warn-soft);color:#b8791a"><svg class="icon"><use href="#i-alert"></use></svg></span>
-                    <div><b>14 واجب مستني تصحيح</b><span>أقدم واجب من 3 أيام</span></div>
-                  </div>
-                  <div class="list-row">
-                    <span class="ico"><svg class="icon"><use href="#i-tag"></use></svg></span>
-                    <div><b>18 كود لسه متستخدمش</b><span>كورس الجبر — الثالث الإعدادي</span></div>
-                  </div>
-                  <div class="list-row">
-                    <span class="ico" style="background:var(--success-soft);color:var(--success)"><svg class="icon"><use href="#i-check"></use></svg></span>
-                    <div><b>النسخ الاحتياطي آمن</b><span>آخر نسخة: النهاردة 3:00 ص</span></div>
-                  </div>
+                  <div id="alertsBox"></div>
                 </div>
 
-                <div class="panel" style="background:linear-gradient(160deg,#0d1b30,#08111f);border-color:#1b2a41">
+                <div class="panel" id="storagePromo" style="background:linear-gradient(160deg,#0d1b30,#08111f);border-color:#1b2a41">
                   <h2 style="color:#fff;font-size:16px">المساحة قربت من 80%؟</h2>
                   <p class="small" style="color:rgba(255,255,255,.55);margin:6px 0 14px">افتح تبويب المساحة ونضّف الملفات القديمة بنقرة واحدة.</p>
                   <button class="btn btn--primary btn--block" type="button" data-goto-tab="storage">افتح إدارة المساحة</button>
@@ -197,13 +157,9 @@
           <div class="section section--tight" style="padding-top:24px">
             <div class="panel">
               <div class="panel__head">
-                <h2>الكورسات المنشورة</h2>
+                <h2>الكورسات</h2>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button class="btn btn--soft btn--sm" type="button" data-soon>
-                    <svg class="icon"><use href="#i-edit"></use></svg>
-                    ترتيب الكورسات
-                  </button>
-                  <button class="btn btn--primary btn--sm" type="button" data-soon>
+                  <button class="btn btn--primary btn--sm" type="button" id="addCourseBtn">
                     <svg class="icon"><use href="#i-plus"></use></svg>
                     إضافة كورس
                   </button>
@@ -215,48 +171,11 @@
                   <thead>
                     <tr><th>الكورس</th><th>الصف</th><th>السعر</th><th>الدروس</th><th>الحالة</th><th></th></tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td><div class="cell-course"><img src="assets/img/course-algebra.svg" alt=""><div><b>الجبر والهندسة — الترم الأول</b><span>آخر تعديل: 2 ديسمبر</span></div></div></td>
-                      <td>٣ إعدادي</td><td><bdi>350.00</bdi> جنيه</td><td>9</td>
-                      <td><span class="tag tag--green">منشور</span></td>
-                      <td><div class="row-actions">
-                        <button type="button" aria-label="تعديل" data-soon><svg class="icon"><use href="#i-edit"></use></svg></button>
-                        <button type="button" class="is-danger" aria-label="حذف" data-soon><svg class="icon"><use href="#i-trash"></use></svg></button>
-                      </div></td>
-                    </tr>
-                    <tr>
-                      <td><div class="cell-course"><img src="assets/img/course-calculus.svg" alt=""><div><b>التفاضل والتكامل — منهج كامل</b><span>آخر تعديل: 1 ديسمبر</span></div></div></td>
-                      <td>٣ ثانوي</td><td><bdi>500.00</bdi> جنيه</td><td>36</td>
-                      <td><span class="tag tag--green">منشور</span></td>
-                      <td><div class="row-actions">
-                        <button type="button" aria-label="تعديل" data-soon><svg class="icon"><use href="#i-edit"></use></svg></button>
-                        <button type="button" class="is-danger" aria-label="حذف" data-soon><svg class="icon"><use href="#i-trash"></use></svg></button>
-                      </div></td>
-                    </tr>
-                    <tr>
-                      <td><div class="cell-course"><img src="assets/img/course-trig.svg" alt=""><div><b>حساب المثلثات من الصفر</b><span>آخر تعديل: 28 نوفمبر</span></div></div></td>
-                      <td>١ ثانوي</td><td><bdi>400.00</bdi> جنيه</td><td>18</td>
-                      <td><span class="tag tag--green">منشور</span></td>
-                      <td><div class="row-actions">
-                        <button type="button" aria-label="تعديل" data-soon><svg class="icon"><use href="#i-edit"></use></svg></button>
-                        <button type="button" class="is-danger" aria-label="حذف" data-soon><svg class="icon"><use href="#i-trash"></use></svg></button>
-                      </div></td>
-                    </tr>
-                    <tr>
-                      <td><div class="cell-course"><img src="assets/img/course-review.svg" alt=""><div><b>مراجعة ليلة الامتحان</b><span>آخر تعديل: 25 نوفمبر</span></div></div></td>
-                      <td>٣ ثانوي</td><td><bdi>600.00</bdi> جنيه</td><td>12</td>
-                      <td><span class="tag tag--gray">مسودة</span></td>
-                      <td><div class="row-actions">
-                        <button type="button" aria-label="تعديل" data-soon><svg class="icon"><use href="#i-edit"></use></svg></button>
-                        <button type="button" class="is-danger" aria-label="حذف" data-soon><svg class="icon"><use href="#i-trash"></use></svg></button>
-                      </div></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="coursesBody"></tbody>
                 </table>
               </div>
 
-              <p class="small muted" style="margin-top:12px">عدد الدروس بيفتح صفحة الكورس، وتقدر تضيف درس برابط يوتيوب غير مدرج — الرابط بيتحقق منه ويتحول لمعرّف الفيديو تلقائياً.</p>
+              <p class="small muted" style="margin-top:12px">زر الفيديو في كل صف بيفتح دروس الكورس وتقدر تضيف درس برابط يوتيوب غير مدرج أو تحذفه.</p>
             </div>
           </div>
         </section>
@@ -267,17 +186,13 @@
             <div class="panel">
               <div class="panel__head">
                 <h2>أكواد التفعيل</h2>
-                <span class="chip chip--brand">320 كود مستخدم من 500</span>
+                <span class="chip chip--brand" id="codesChip">0 كود</span>
               </div>
 
               <div class="generate-box">
                 <div class="field">
                   <label for="codesCourse">الكورس</label>
                   <select class="select-input" id="codesCourse">
-                    <option>الجبر والهندسة — الترم الأول</option>
-                    <option>التفاضل والتكامل — منهج كامل</option>
-                    <option>حساب المثلثات من الصفر</option>
-                    <option>مراجعة ليلة الامتحان</option>
                   </select>
                 </div>
                 <div class="field">
@@ -291,7 +206,7 @@
               </div>
 
               <div class="selection-bar">
-                <span>الكود 10 حروف وأرقام، وبيتستخدم <b>مرة واحدة فقط</b>.</span>
+                <span>الكود 10 حروف وأرقام، وبيتستخدم <b>مرة واحدة فقط</b>. الأكواد القديمة بتتحفظ مشفرة ومبتظهرش تاني.</span>
                 <span class="spacer"></span>
                 <button class="link-btn" type="button" id="downloadCodes">
                   <svg class="icon" style="width:14px;height:14px;display:inline-block;vertical-align:-2px"><use href="#i-download"></use></svg>
@@ -304,45 +219,35 @@
                   <thead>
                     <tr><th>الكود</th><th>الكورس</th><th>الحالة</th><th>الطالب</th><th></th></tr>
                   </thead>
-                  <tbody id="codesBody">
-                    <tr>
-                      <td><bdi style="font-weight:800;letter-spacing:1px">K7M2QP9X4A</bdi></td>
-                      <td>الجبر والهندسة</td>
-                      <td><span class="tag tag--red">مستخدم</span></td>
-                      <td>سلمى محمد علي</td>
-                      <td><button class="link-btn" type="button" data-copy="K7M2QP9X4A">نسخ</button></td>
-                    </tr>
-                    <tr>
-                      <td><bdi style="font-weight:800;letter-spacing:1px">N4B8RT2Y6C</bdi></td>
-                      <td>الجبر والهندسة</td>
-                      <td><span class="tag tag--red">مستخدم</span></td>
-                      <td>يوسف أحمد محمود</td>
-                      <td><button class="link-btn" type="button" data-copy="N4B8RT2Y6C">نسخ</button></td>
-                    </tr>
-                    <tr>
-                      <td><bdi style="font-weight:800;letter-spacing:1px">W3S7DF5G9H</bdi></td>
-                      <td>التفاضل والتكامل</td>
-                      <td><span class="tag tag--gray">غير مستخدم</span></td>
-                      <td class="muted">—</td>
-                      <td><button class="link-btn" type="button" data-copy="W3S7DF5G9H">نسخ</button></td>
-                    </tr>
-                    <tr>
-                      <td><bdi style="font-weight:800;letter-spacing:1px">Q1Z9XC3V7B</bdi></td>
-                      <td>التفاضل والتكامل</td>
-                      <td><span class="tag tag--gray">غير مستخدم</span></td>
-                      <td class="muted">—</td>
-                      <td><button class="link-btn" type="button" data-copy="Q1Z9XC3V7B">نسخ</button></td>
-                    </tr>
-                    <tr>
-                      <td><bdi style="font-weight:800;letter-spacing:1px">T6Y2LM8N5P</bdi></td>
-                      <td>حساب المثلثات</td>
-                      <td><span class="tag tag--red">مستخدم</span></td>
-                      <td>عمر خالد حسن</td>
-                      <td><button class="link-btn" type="button" data-copy="T6Y2LM8N5P">نسخ</button></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="codesBody"></tbody>
                 </table>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- الواجبات والامتحانات -->
+        <section class="tab-panel" data-panel="work">
+          <div class="section section--tight" style="padding-top:24px">
+            <div class="panel" style="margin-bottom:18px">
+              <div class="panel__head">
+                <h2>الواجبات</h2>
+                <button class="btn btn--primary btn--sm" type="button" id="newHwBtn"><svg class="icon"><use href="#i-plus"></use></svg> واجب جديد</button>
+              </div>
+              <div class="table-wrap"><table class="data">
+                <thead><tr><th>الواجب</th><th>الكورس</th><th>آخر ميعاد</th><th>التسليمات</th><th></th></tr></thead>
+                <tbody id="hwBody"></tbody>
+              </table></div>
+            </div>
+            <div class="panel">
+              <div class="panel__head">
+                <h2>الامتحانات</h2>
+                <button class="btn btn--primary btn--sm" type="button" id="newExamBtn"><svg class="icon"><use href="#i-plus"></use></svg> امتحان جديد</button>
+              </div>
+              <div class="table-wrap"><table class="data">
+                <thead><tr><th>الامتحان</th><th>الكورس</th><th>المدة</th><th></th></tr></thead>
+                <tbody id="examBody"></tbody>
+              </table></div>
             </div>
           </div>
         </section>
@@ -480,13 +385,6 @@
                 </table>
               </div>
 
-              <div class="pager">
-                <button type="button" aria-label="السابق">السابق</button>
-                <button type="button" class="is-active">1</button>
-                <button type="button">2</button>
-                <button type="button">3</button>
-                <button type="button" aria-label="التالي">التالي</button>
-              </div>
             </div>
           </div>
         </section>

@@ -25,7 +25,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/db.js"></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </head>
 <body>
   <main class="auth">
@@ -54,7 +56,7 @@
         <h1>تسجيل الدخول</h1>
         <p>ادخل برقم موبايلك وكلمة المرور اللي سجلت بيهم.</p>
 
-        <form data-validate data-success="dashboard.html" data-message="تم تسجيل الدخول بنجاح" novalidate>
+        <form data-validate data-auth="login" novalidate>
           <div class="field">
             <label for="phone">رقم الموبايل</label>
             <div class="input-wrap">
@@ -86,7 +88,7 @@
 
           <button class="btn btn--primary btn--block btn--lg" type="submit">دخول</button>
 
-          <div class="form-note">
+          <div class="form-note" data-demo-note>
             <svg class="icon"><use href="#i-info"></use></svg>
             <span>نسخة تجريبية: اضغط «دخول» بأي رقم موبايل صحيح (11 رقم يبدأ بـ 01) وهتدخل على لوحة الطالب.</span>
           </div>

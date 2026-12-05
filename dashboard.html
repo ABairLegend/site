@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-guard="student">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/db.js"></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -50,7 +52,7 @@
       </nav>
       <div class="site-header__actions">
         <a class="btn btn--soft btn--sm" href="activate.html">تفعيل كورس</a>
-        <a class="btn btn--ghost btn--sm" href="login.html">
+        <a class="btn btn--ghost btn--sm" href="login.html" data-logout>
           <svg class="icon"><use href="#i-logout"></use></svg>
           خروج
         </a>
@@ -61,20 +63,20 @@
     </div>
   </header>
 
-  <main id="main" class="page">
+  <main id="main" class="page"><div id="dashRoot" hidden></div>
     <section class="dash-head">
       <div class="wrap dash-head__row">
         <div>
           <span class="chip chip--dark">لوحة الطالب</span>
-          <h1>أهلاً، يوسف</h1>
-          <p>الصف الثالث الثانوي · آخر دخول النهاردة 4:20 م</p>
+          <h1 id="dashName">أهلاً</h1>
+          <p id="dashSub"></p>
         </div>
         <div class="dash-head__actions">
           <div class="dash-head__user">
-            <span class="ava">ي.أ</span>
+            <span class="ava" id="dashAva"></span>
             <div>
-              <b>يوسف أحمد محمود</b>
-              <span>01012345678</span>
+              <b id="dashAvaName"></b>
+              <span id="dashAvaPhone"></span>
             </div>
           </div>
         </div>
@@ -86,19 +88,19 @@
         <div class="stats-grid" style="margin-bottom:20px">
           <div class="stat-card">
             <span class="ico"><svg class="icon"><use href="#i-book"></use></svg></span>
-            <div><b>2</b><span>كورسات مفعلة</span></div>
+            <div><b id="statCourses">0</b><span>كورسات مفعلة</span></div>
           </div>
           <div class="stat-card">
             <span class="ico ico--green"><svg class="icon"><use href="#i-check-circle"></use></svg></span>
-            <div><b>34</b><span>درس مكتمل</span></div>
+            <div><b id="statDone">0</b><span>درس مكتمل</span></div>
           </div>
           <div class="stat-card">
             <span class="ico ico--blue"><svg class="icon"><use href="#i-file"></use></svg></span>
-            <div><b>5</b><span>امتحانات</span></div>
+            <div><b id="statExams">0</b><span>امتحانات</span></div>
           </div>
           <div class="stat-card">
             <span class="ico ico--gold"><svg class="icon"><use href="#i-trophy"></use></svg></span>
-            <div><b>92%</b><span>أعلى درجة</span></div>
+            <div><b id="statTop">0</b><span>أعلى درجة</span></div>
           </div>
         </div>
 
@@ -111,33 +113,7 @@
                 <a href="courses.html">كل الكورسات <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
               </div>
 
-              <div class="progress-item">
-                <div class="progress-item__top">
-                  <img src="assets/img/course-calculus.svg" alt="غلاف كورس التفاضل والتكامل">
-                  <div>
-                    <b>التفاضل والتكامل — منهج كامل</b>
-                    <span>الصف الثالث الثانوي · 24 من 36 درس</span>
-                  </div>
-                  <span class="pct">68%</span>
-                </div>
-                <div class="bar"><i style="width:68%"></i></div>
-              </div>
-
-              <div class="progress-item">
-                <div class="progress-item__top">
-                  <img src="assets/img/course-statics.svg" alt="غلاف كورس الاستاتيكا">
-                  <div>
-                    <b>الاستاتيكا — القوى والاتزان</b>
-                    <span>الصف الثالث الثانوي · 10 من 22 درس</span>
-                  </div>
-                  <span class="pct">45%</span>
-                </div>
-                <div class="bar"><i style="width:45%"></i></div>
-              </div>
-
-              <div style="margin-top:16px">
-                <a class="btn btn--primary btn--block" href="course.html">كمّل من حيث ما وقفت</a>
-              </div>
+              <div id="dashCourses"></div>
             </div>
 
             <!-- الامتحانات -->
@@ -147,79 +123,29 @@
                 <span class="chip chip--line">امتحانات إلكترونية</span>
               </div>
 
-              <div class="list-row">
-                <span class="ico"><svg class="icon"><use href="#i-file"></use></svg></span>
-                <div><b>امتحان التفاضل — الوحدة الرابعة</b><span>الخميس 11 ديسمبر · 45 دقيقة · محاولة واحدة</span></div>
-                <span class="list-row__end" style="margin-inline-start:auto">
-                  <button class="btn btn--soft btn--sm" type="button" data-soon>ابدأ</button>
-                </span>
-              </div>
-              <div class="list-row">
-                <span class="ico"><svg class="icon"><use href="#i-file"></use></svg></span>
-                <div><b>امتحان شامل — الاستاتيكا</b><span>السبت 13 ديسمبر · 30 دقيقة · محاولتان</span></div>
-                <span class="list-row__end" style="margin-inline-start:auto">
-                  <button class="btn btn--soft btn--sm" type="button" data-soon>ابدأ</button>
-                </span>
-              </div>
+              <div id="dashExams"></div>
             </div>
 
             <!-- الواجبات -->
             <div class="panel" id="homework">
               <div class="panel__head">
                 <h2>الواجبات</h2>
-                <a href="#homework">كل الواجبات <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
+                
               </div>
 
-              <div class="list-row">
-                <span class="ico" style="background:var(--success-soft);color:var(--success)"><svg class="icon"><use href="#i-check"></use></svg></span>
-                <div>
-                  <b>واجب الوحدة الثالثة — مشتقات الدوال المثلثية</b>
-                  <span>اتصحح · تعليق: ممتاز، راجع بس إشارة السالب في السؤال 4</span>
-                </div>
-                <span class="list-row__end"><b>18 / 20</b></span>
-              </div>
-
-              <div class="list-row">
-                <span class="ico" style="background:var(--warn-soft);color:#b8791a"><svg class="icon"><use href="#i-clock"></use></svg></span>
-                <div>
-                  <b>واجب الاستاتيكا — اتزان القوى المتلاقية</b>
-                  <span>لسه ماسلمتش · آخر ميعاد: الجمعة 12 ديسمبر</span>
-                </div>
-                <span class="list-row__end">
-                  <button class="btn btn--primary btn--sm" type="button" data-soon>ارفع الحل</button>
-                </span>
-              </div>
+              <div id="dashHomework"></div>
             </div>
           </div>
 
           <div class="dash-stack">
             <div class="panel">
               <div id="results" class="panel__head"><h2>نتائجي</h2></div>
-              <div class="result-row">
-                <div><b>امتحان الباب الثالث</b><br><span>2 ديسمبر</span></div>
-                <span class="score">92%</span>
-              </div>
-              <div class="result-row">
-                <div><b>امتحان الاستاتيكا 1</b><br><span>28 نوفمبر</span></div>
-                <span class="score">85%</span>
-              </div>
-              <div class="result-row">
-                <div><b>امتحان الوحدة الثانية</b><br><span>21 نوفمبر</span></div>
-                <span class="score">74%</span>
-              </div>
-              <div class="result-row">
-                <div><b>امتحان تجريبي شامل</b><br><span>14 نوفمبر</span></div>
-                <span class="score is-low">68%</span>
-              </div>
-              <a class="btn btn--soft btn--block" href="#results" style="margin-top:14px">شوف كل النتائج</a>
+              <div id="dashResults"></div>
+              <a class="btn btn--soft btn--block" id="dashAllResults" href="#results" style="margin-top:14px;display:none">شوف كل النتائج</a>
             </div>
 
             <div class="panel">
-              <div class="panel__head"><h2>ملاحظة المدرس</h2></div>
-              <p class="small muted" style="line-height:1.9">
-                مستواك في التفاضل كويس، لكن محتاج تدريب أكتر على مسائل التطبيقات. راجع امتحان الوحدة الرابعة وحاول تحل تاني قبل الامتحان الجاي.
-              </p>
-              <div class="divider" style="height:1px;background:var(--line);margin:14px 0"></div>
+              <div class="panel__head"><h2>مدرّسك</h2></div>
               <div class="side-card__teacher">
                 <span class="avatar-ring"><span>ع.و</span></span>
                 <div>

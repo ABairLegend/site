@@ -219,16 +219,6 @@
     });
   }
 
-  /* ---------- روابط قيد الإنشاء ---------- */
-  function initSoon() {
-    $$("[data-soon]").forEach(function (el) {
-      on(el, "click", function (e) {
-        e.preventDefault();
-        toast("الصفحة دي هتتضاف في المرحلة الجاية", "error");
-      });
-    });
-  }
-
   /* ---------- كلمة المرور ---------- */
   function initPasswords() {
     $$("[data-toggle-pass]").forEach(function (btn) {
@@ -329,6 +319,10 @@
           if (bad[0].focus) bad[0].focus();
           return;
         }
+        if (form.hasAttribute("data-auth")) {
+          form.dispatchEvent(new CustomEvent("validated"));
+          return;
+        }
         var go = form.getAttribute("data-success");
         var msg = form.getAttribute("data-message") || "تم بنجاح";
         toast(msg);
@@ -337,47 +331,6 @@
           else form.reset();
         }, 650);
       });
-    });
-  }
-
-  /* ---------- صفحة تفعيل الكود ---------- */
-  function initActivate() {
-    var form = $("[data-activate]");
-    if (!form) return;
-    var codeInput = $("#activationCode", form);
-    var errorBox = $("#activateError");
-    var successBox = $("#activateSuccess");
-    var valid = ["A7K2M9Q4Z1", "AMR2025MATH"];
-
-    function showError(message) {
-      if (!errorBox) return;
-      var span = errorBox.querySelector("span");
-      if (span) span.textContent = message;
-      else errorBox.textContent = message;
-      errorBox.style.display = "flex";
-    }
-
-    on(form, "submit", function (e) {
-      e.preventDefault();
-      var code = (codeInput.value || "").trim().toUpperCase();
-      if (code.length !== 10) {
-        codeInput.classList.add("is-bad");
-        codeInput.classList.remove("is-ok");
-        showError("الكود لازم يكون 10 حروف أو أرقام — راجع الكود اللي وصلك.");
-        return;
-      }
-      if (valid.indexOf(code) === -1) {
-        codeInput.classList.add("is-bad");
-        codeInput.classList.remove("is-ok");
-        showError("الكود غلط أو مستخدم قبل كده. تواصل مع الدعم لو متأكد إنه صح.");
-        return;
-      }
-      codeInput.classList.remove("is-bad");
-      codeInput.classList.add("is-ok");
-      errorBox.style.display = "none";
-      form.style.display = "none";
-      successBox.classList.add("is-visible");
-      toast("اتفعّل الكورس بنجاح");
     });
   }
 
@@ -528,62 +481,6 @@
       if (e.key !== "Escape") return;
       var open = $(".modal.is-open");
       if (open) closeModal(open);
-    });
-  }
-
-  /* ---------- لوحة المدرس: توليد الأكواد ---------- */
-  function randomCode() {
-    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    var out = "";
-    for (var i = 0; i < 10; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
-    return out;
-  }
-
-  function initCodes() {
-    var body = $("#codesBody");
-    if (!body) return;
-    var generateBtn = $("#generateCodes");
-    var countInput = $("#codesCount");
-    var courseSelect = $("#codesCourse");
-    var downloadBtn = $("#downloadCodes");
-
-    on(generateBtn, "click", function () {
-      var count = Math.max(1, Math.min(100, Number(countInput.value) || 10));
-      var course = courseSelect ? courseSelect.options[courseSelect.selectedIndex].text : "الكورس";
-      body.innerHTML = "";
-      for (var i = 0; i < count; i++) {
-        var code = randomCode();
-        var tr = document.createElement("tr");
-        tr.innerHTML =
-          '<td><bdi style="font-weight:800;letter-spacing:1px">' + code + "</bdi></td>" +
-          "<td>" + course + "</td>" +
-          '<td><span class="tag tag--gray">غير مستخدم</span></td>' +
-          '<td class="muted">—</td>' +
-          '<td><button class="link-btn" type="button" data-code-copy>نسخ</button></td>';
-        (function (btn, value) {
-          on(btn, "click", function () { copyText(value); });
-        })($("[data-code-copy]", tr), code);
-        body.appendChild(tr);
-      }
-      toast("تم توليد " + count + " كود للكورس");
-    });
-
-    on(downloadBtn, "click", function () {
-      var rows = $$("tr", body);
-      if (!rows.length) { toast("مفيش أكواد تتنزّل، ولّد أكواد الأول", "error"); return; }
-      var lines = ["code,course,status,used_by"];
-      rows.forEach(function (tr) {
-        var cells = $$("td", tr);
-        lines.push(['"' + cells[0].textContent + '"', '"' + cells[1].textContent + '"', '"' + cells[2].textContent + '"', '""'].join(","));
-      });
-      var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "activation-codes.csv";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      toast("تم تنزيل ملف الـ CSV");
     });
   }
 
@@ -881,6 +778,15 @@
     updateChrome(current.id, current.title);
   }
 
+  function contactUrl(key, text) {
+    var val = (SITE_CONFIG[key] || "").trim();
+    if (key === "whatsapp" && val) {
+      return "https://wa.me/" + val.replace(/\D/g, "") + (text ? "?text=" + encodeURIComponent(text) : "");
+    }
+    return /^https?:\/\//.test(val) ? val : "";
+  }
+  window.UI = { toast: toast, copyText: copyText, contactUrl: contactUrl };
+
   /* ---------- تشغيل ---------- */
   injectSprite();
   document.addEventListener("DOMContentLoaded", function () {
@@ -888,19 +794,16 @@
     initDrawer();
     initReveal();
     initContacts();
-    initSoon();
     initPasswords();
     initPhones();
     initCodeInput();
     initCopy();
     initForms();
-    initActivate();
     initCourseFilters();
     initLessons();
     initTabs();
     initModals();
     initPlayer();
-    initCodes();
     initStorage();
   });
 })();
