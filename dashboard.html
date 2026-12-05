@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>مستواي | منصة أ. عمرو وحيد</title>
+  <meta name="description" content="لوحة الطالب: كورساتك وامتحاناتك وواجباتك ونتايجك في مكان واحد.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://abairlegend.github.io/site/dashboard.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="منصة أ. عمرو وحيد">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="مستواي | منصة أ. عمرو وحيد">
+  <meta property="og:description" content="لوحة الطالب: كورساتك وامتحاناتك وواجباتك ونتايجك في مكان واحد.">
+  <meta property="og:url" content="https://abairlegend.github.io/site/dashboard.html">
+  <meta property="og:image" content="https://abairlegend.github.io/site/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="مستواي | منصة أ. عمرو وحيد">
+  <meta name="twitter:description" content="لوحة الطالب: كورساتك وامتحاناتك وواجباتك ونتايجك في مكان واحد.">
+  <meta name="twitter:image" content="https://abairlegend.github.io/site/assets/img/og-cover.png">
+  <meta name="theme-color" content="#0c1728">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,10 +164,10 @@
             </div>
 
             <!-- الواجبات -->
-            <div class="panel">
+            <div class="panel" id="homework">
               <div class="panel__head">
                 <h2>الواجبات</h2>
-                <a href="#" data-soon>كل الواجبات <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
+                <a href="#homework">كل الواجبات <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
               </div>
 
               <div class="list-row">
@@ -177,7 +194,7 @@
 
           <div class="dash-stack">
             <div class="panel">
-              <div class="panel__head"><h2>نتائجي</h2></div>
+              <div id="results" class="panel__head"><h2>نتائجي</h2></div>
               <div class="result-row">
                 <div><b>امتحان الباب الثالث</b><br><span>2 ديسمبر</span></div>
                 <span class="score">92%</span>
@@ -194,7 +211,7 @@
                 <div><b>امتحان تجريبي شامل</b><br><span>14 نوفمبر</span></div>
                 <span class="score is-low">68%</span>
               </div>
-              <a class="btn btn--soft btn--block" href="#" data-soon style="margin-top:14px">شوف كل النتائج</a>
+              <a class="btn btn--soft btn--block" href="#results" style="margin-top:14px">شوف كل النتائج</a>
             </div>
 
             <div class="panel">
@@ -210,7 +227,7 @@
                   <span>مدرس الرياضيات</span>
                 </div>
               </div>
-              <a class="btn btn--soft btn--block" href="#" data-soon style="margin-top:12px">
+              <a class="btn btn--soft btn--block" href="#" data-contact="whatsapp" style="margin-top:12px">
                 <svg class="icon"><use href="#i-whatsapp"></use></svg>
                 كلّم المدرس
               </a>
@@ -234,13 +251,13 @@
         <span style="display:flex;gap:16px">
           <a href="index.html">الرئيسية</a>
           <a href="courses.html">الكورسات</a>
-          <a href="#" data-soon>سياسة الخصوصية</a>
+          <a href="privacy.html">سياسة الخصوصية</a>
         </span>
       </div>
     </div>
   </footer>
 
-  <a class="wa-float" href="#" data-soon aria-label="تواصل على واتساب">
+  <a class="wa-float" href="#" data-contact="whatsapp" aria-label="تواصل على واتساب">
     <svg class="icon"><use href="#i-whatsapp"></use></svg>
   </a>
 </body>

@@ -4,6 +4,29 @@
 (function () {
   "use strict";
 
+  /* =========================================================
+     إعدادات التواصل — الحاجة الوحيدة اللي محتاج تعدّلها
+     ---------------------------------------------------------
+     كل أزرار واتساب والسوشيال والتطبيقات في الموقع بتقرا من هنا.
+     سيب القيمة فاضية ("") وهيظهر للطالب رسالة «هيتضاف قريبًا».
+     اكتب القيمة الحقيقية وهتشتغل في كل الصفحات.
+       whatsapp  : رقم واتساب بالصيغة الدولية بدون + ولا مسافات (مثال الشكل: 20XXXXXXXXXX)
+       whatsappText : رسالة افتراضية اختيارية بتتفتح مع المحادثة
+       facebook / instagram / youtube / telegram / tiktok : رابط الصفحة كامل (https://...)
+       appstore / playstore : رابط التطبيق لما يتنشر
+     ========================================================= */
+  var SITE_CONFIG = {
+    whatsapp: "",        // TODO: رقم واتساب المدرس (مطلوب)
+    whatsappText: "السلام عليكم، عندي استفسار بخصوص المنصة",
+    facebook: "",        // TODO
+    instagram: "",       // TODO
+    youtube: "",         // TODO
+    telegram: "",        // TODO
+    tiktok: "",          // TODO
+    appstore: "",        // TODO: لما التطبيق يتنشر
+    playstore: ""        // TODO: لما التطبيق يتنشر
+  };
+
   /* ---------- أيقونات (SVG sprite) ---------- */
   var SPRITE = `
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -170,6 +193,30 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- روابط التواصل (من SITE_CONFIG) ---------- */
+  function initContacts() {
+    $$("[data-contact]").forEach(function (el) {
+      var key = el.getAttribute("data-contact");
+      var val = (SITE_CONFIG[key] || "").trim();
+      if (key === "whatsapp" && val) {
+        var digits = val.replace(/\D/g, "");
+        var text = el.getAttribute("data-wa-text") || SITE_CONFIG.whatsappText || "";
+        val = "https://wa.me/" + digits + (text ? "?text=" + encodeURIComponent(text) : "");
+      }
+      if (/^https?:\/\//.test(val)) {
+        el.setAttribute("href", val);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+        return;
+      }
+      el.setAttribute("data-contact-pending", "");
+      on(el, "click", function (e) {
+        e.preventDefault();
+        toast("الرابط ده هيتضاف قريبًا", "error");
+      });
+    });
   }
 
   /* ---------- روابط قيد الإنشاء ---------- */
@@ -840,6 +887,7 @@
     initHeader();
     initDrawer();
     initReveal();
+    initContacts();
     initSoon();
     initPasswords();
     initPhones();

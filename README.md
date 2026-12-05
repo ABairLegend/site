@@ -37,6 +37,20 @@
 
 جرب: افتح صفحة الكورس ← اضغط الزرار البرتقالي في نص المشغّل.
 
+## إعدادات التواصل (واتساب / سوشيال / التطبيقات)
+
+كل الأزرار دي بتقرا من مكان واحد: الكتلة `SITE_CONFIG` في أول `assets/js/main.js`.
+القيم فاضية دلوقتي (الزر بيظهر رسالة «هيتضاف قريبًا»). اكتب رقم واتساب بصيغة دولية (بدون +) وروابط الصفحات، وهتشتغل في كل الصفحات.
+رقم واتساب والإيميل المعروضين في الفوتر نص تجريبي في الـ HTML (`+20 100 123 4567` و`support@amrwaheed.com`) ولازم يتبدلوا بالحقيقيين.
+
+## الـ SEO
+
+كل صفحة فيها title و description و canonical و Open Graph و Twitter card. رابط الموقع الأساسي المكتوب في الـ canonical و og:url و og:image هو `https://abairlegend.github.io/site/` (افتراضي). لو الدومين مختلف: `node tools/set-site-url.mjs https://دومينك/`.
+
+## جودة الفيديو
+
+مفيش اختيار جودة في المشغّل. جرّبنا Plyr 3.7.8 مع يوتيوب: بيرجّع قايمة المستويات المتاحة لكن يوتيوب بيتجاهل طلب تغيير الجودة (`setPlaybackQuality` و`suggestedQuality` متوقفين)، فالقايمة كانت هتبان شغالة وهي مش بتغيّر حاجة. يوتيوب بيختار الجودة تلقائيًا.
+
 ## الصفحات
 
 | الملف | الصفحة |
@@ -63,7 +77,8 @@
 
 ```
 index.html, courses.html, course.html, activate.html,
-login.html, register.html, dashboard.html, teacher.html
+login.html, register.html, forgot.html, dashboard.html, teacher.html,
+privacy.html, terms.html, 404.html
 assets/css/main.css      نظام التصميم كامل (ألوان، مكونات، استجابة)
 assets/js/main.js        سكربت الواجهة (بدون أي مكتبات خارجية)
 assets/img/*.svg         لوجو + أغلفة كورسات مرسومة SVG

@@ -2475,3 +2475,28 @@ table.data tr:hover td { background: #fcfdff; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- صفحات قانونية و404 ---------- */
+.legal { max-width: 780px; margin-inline: auto; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 32px; box-shadow: var(--shadow-sm); }
+.legal h2 { font-size: 18px; margin: 26px 0 8px; }
+.legal p, .legal li { font-size: 14.5px; line-height: 2; color: var(--ink-2); }
+.legal ul { padding-inline-start: 22px; margin: 6px 0; list-style: disc; }
+.legal a { color: var(--brand); font-weight: 700; }
+.legal__note { background: var(--warn-soft); border: 1px solid #f6d9a8; border-radius: var(--r-sm); padding: 10px 14px; font-size: 13px !important; font-weight: 600; margin-bottom: 4px; }
+.legal__contact { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.notfound { text-align: center; max-width: 520px; margin-inline: auto; padding: 24px 0; }
+.notfound__code { font-size: clamp(84px, 18vw, 140px); font-weight: 900; line-height: 1; color: var(--brand); letter-spacing: -2px; }
+.notfound h2 { font-size: 24px; margin: 10px 0 8px; }
+.notfound p { color: var(--muted); font-size: 14.5px; }
+.notfound__actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+@media (max-width: 640px) {
+  .legal { padding: 22px 18px; }
+  .section:has(.legal), .section:has(.notfound) { padding: 40px 0 56px; }
+}
+
+/* ---------- شريط المشغّل على الموبايل: عنوان الدرس كامل ---------- */
+@media (max-width: 520px) {
+  .player__now { flex: 1 1 100%; align-items: flex-start; line-height: 1.7; }
+  .player__now .live-dot { margin-top: 7px; }
+  .player__now b { white-space: normal; overflow: visible; text-overflow: clip; }
+}
