@@ -234,21 +234,21 @@
   function initDashboard() {
     var root = $("#dashRoot");
     if (!root) return;
-    DB.auth.me().then(function (me) {
-      if (!me) { location.href = "login.html?next=dashboard.html"; return; }
-      return loadStudent(me);
-    }).catch(fail);
+    loadStudent().catch(fail);
   }
 
-  function loadStudent(me) {
-    var A = DB.api;
-    return Promise.all([A.courses.list(), A.table("enrollments").select(), A.lessons.all(), A.progress.list(),
-      A.exams.list(), A.exams.results(), A.exams.attempts(), A.homework.list(), A.homework.submissions()]).then(function (r) {
-      var courses = r[0], enrolls = r[1].filter(function (e) { return e.student_id === me.id; });
-      var lessons = r[2], progress = r[3].filter(function (p) { return p.student_id === me.id; });
-      var exams = r[4], results = r[5].filter(function (x) { return x.student_id === me.id; });
-      var attempts = r[6].filter(function (x) { return x.student_id === me.id; });
-      var homework = r[7], subs = r[8].filter(function (s) { return s.student_id === me.id; });
+  var studentMe = null;
+  function loadStudent() {
+    return DB.api.boot.student().then(function (d) {
+      var me = d.profile || null;
+      if (!me && !DB.live) return DB.auth.demoUser().then(function (u) { d.profile = u; return d; });
+      return d;
+    }).then(function (d) {
+      var me = d.profile;
+      if (!me) { location.replace("login.html?next=dashboard.html"); return; }
+      studentMe = me;
+      var courses = d.courses, enrolls = d.enrollments, lessons = d.lessons, progress = d.progress;
+      var exams = d.exams, results = d.results, attempts = d.attempts, homework = d.homework, subs = d.submissions;
       var cm = byId(courses), myCourseIds = enrolls.map(function (e) { return e.course_id; });
       var mine = myCourseIds.map(function (id) { return cm[id]; }).filter(Boolean);
       var done = progress.filter(function (p) { return p.completed; });
@@ -410,14 +410,11 @@
   function initTeacher() {
     var root = $("#teacherRoot");
     if (!root) return;
-    DB.guardReady.then(function (ok) {
-      if (!ok) return;
-      if (DB.live) {
-        // مفيش تخزين ملفات حقيقي غير ملفات الواجبات (Supabase Storage). شيل الشاشة التجريبية.
-        $$('[data-tab="storage"], [data-panel="storage"], #storagePromo').forEach(function (el) { el.remove(); });
-      }
-      refreshTeacher();
-    });
+    if (DB.live) {
+      // مفيش تخزين ملفات حقيقي غير ملفات الواجبات (Supabase Storage). شيل الشاشة التجريبية.
+      $$('[data-tab="storage"], [data-panel="storage"], #storagePromo').forEach(function (el) { el.remove(); });
+    }
+    refreshTeacher();
     on($("#newCourseBtn"), "click", function () { editCourse(null); });
     on($("#addCourseBtn"), "click", function () { editCourse(null); });
     on($("#newHwBtn"), "click", function () { editHomework(); });
@@ -434,14 +431,19 @@
 
   var state = { courses: [], students: [], lessons: [], showAll: false, newCodes: [], codesRows: [], homework: [], subs: [], exams: [], profiles: [] };
 
+  var denied = false;
   function refreshTeacher() {
-    var A = DB.api;
-    return Promise.all([A.courses.list(), A.students.list(), A.lessons.all(), A.homework.list(), A.homework.submissions(), A.exams.list(), A.table("profiles").select()]).then(function (r) {
-      state.courses = r[0]; state.students = r[1]; state.lessons = r[2]; state.homework = r[3]; state.subs = r[4]; state.exams = r[5]; state.profiles = byId(r[6]);
-      // الأكواد: نجمع كل الكورسات
-      return Promise.all(state.courses.map(function (c) { return A.codes.list(c.id).then(function (rows) { return rows.map(function (x) { x.course_id = c.id; return x; }); }); }));
-    }).then(function (all) {
-      state.codesRows = [].concat.apply([], all);
+    return DB.api.boot.teacher().then(function (d) {
+      if (DB.live) {
+        if (!d.profile) { denied = true; location.replace("login.html?next=teacher.html"); return; }
+        if (d.profile.role !== "teacher") { denied = true; location.replace("dashboard.html"); return; }
+      }
+      var cm = byId(d.courses), pm = byId(d.profiles);
+      state.courses = d.courses; state.lessons = d.lessons; state.homework = d.homework; state.subs = d.submissions; state.exams = d.exams; state.profiles = pm;
+      state.students = d.enrollments.filter(function (e) { return pm[e.student_id] && cm[e.course_id] && pm[e.student_id].role === "student"; }).map(function (e) {
+        return { enrollment_id: e.id, enrolled_at: e.enrolled_at, student: pm[e.student_id], course: cm[e.course_id] };
+      });
+      state.codesRows = d.codes || [];
       renderTeacher();
     }).catch(fail);
   }

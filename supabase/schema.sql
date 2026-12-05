@@ -71,6 +71,7 @@ create table if not exists public.enrollments (
   unique (student_id, course_id)
 );
 create index if not exists enrollments_course_idx on public.enrollments(course_id);
+create index if not exists enrollments_student_idx on public.enrollments(student_id);
 
 -- Activation codes: only the SHA-256 hash is stored. The plain code is shown
 -- once to the teacher when generated (create_activation_codes) and never again.
@@ -467,6 +468,59 @@ revoke all on function public.submit_exam(uuid, jsonb) from public, anon;
 grant execute on function public.revoke_activation_code(uuid) to authenticated;
 grant execute on function public.start_exam(uuid) to authenticated;
 grant execute on function public.submit_exam(uuid, jsonb) to authenticated;
+
+
+-- Teacher: ALL their codes in one call (no secret), used by the dashboard.
+create or replace function public.list_all_activation_codes()
+returns table (id uuid, course_id uuid, created_at timestamptz, expires_at timestamptz, redeemed_at timestamptz, redeemed_by_name text)
+language sql stable security definer set search_path = public as $$
+  select a.id, a.course_id, a.created_at, a.expires_at, a.redeemed_at, p.full_name
+  from public.activation_codes a
+  join public.courses c on c.id = a.course_id and c.teacher_id = auth.uid()
+  left join public.profiles p on p.id = a.redeemed_by
+  where public.is_teacher()
+  order by a.created_at desc;
+$$;
+
+-- One round trip per dashboard. SECURITY INVOKER: Row Level Security still
+-- decides what each row set contains for the caller.
+create or replace function public.student_dashboard() returns jsonb
+language sql stable security invoker set search_path = public as $$
+  select jsonb_build_object(
+    'profile',     (select to_jsonb(p) from public.profiles p where p.id = auth.uid()),
+    'courses',     coalesce((select jsonb_agg(to_jsonb(c)) from public.courses c), '[]'::jsonb),
+    'enrollments', coalesce((select jsonb_agg(to_jsonb(e)) from public.enrollments e where e.student_id = auth.uid()), '[]'::jsonb),
+    'lessons',     coalesce((select jsonb_agg(jsonb_build_object('id', l.id, 'course_id', l.course_id)) from public.lessons l), '[]'::jsonb),
+    'progress',    coalesce((select jsonb_agg(to_jsonb(x)) from public.lesson_progress x where x.student_id = auth.uid()), '[]'::jsonb),
+    'exams',       coalesce((select jsonb_agg(to_jsonb(x)) from public.exams x), '[]'::jsonb),
+    'results',     coalesce((select jsonb_agg(to_jsonb(x)) from public.exam_results x where x.student_id = auth.uid()), '[]'::jsonb),
+    'attempts',    coalesce((select jsonb_agg(to_jsonb(x)) from public.exam_attempts x where x.student_id = auth.uid()), '[]'::jsonb),
+    'homework',    coalesce((select jsonb_agg(to_jsonb(x)) from public.homework x), '[]'::jsonb),
+    'submissions', coalesce((select jsonb_agg(to_jsonb(x)) from public.homework_submissions x where x.student_id = auth.uid()), '[]'::jsonb)
+  );
+$$;
+
+create or replace function public.teacher_dashboard() returns jsonb
+language sql stable security invoker set search_path = public as $$
+  select jsonb_build_object(
+    'profile',     (select to_jsonb(p) from public.profiles p where p.id = auth.uid()),
+    'courses',     coalesce((select jsonb_agg(to_jsonb(c) order by c.created_at) from public.courses c where c.teacher_id = auth.uid()), '[]'::jsonb),
+    'enrollments', coalesce((select jsonb_agg(to_jsonb(e) order by e.enrolled_at desc) from public.enrollments e), '[]'::jsonb),
+    'profiles',    coalesce((select jsonb_agg(to_jsonb(p)) from public.profiles p), '[]'::jsonb),
+    'lessons',     coalesce((select jsonb_agg(jsonb_build_object('id', l.id, 'course_id', l.course_id, 'title', l.title, 'youtube_id', l.youtube_id, 'position', l.position, 'is_free_preview', l.is_free_preview)) from public.lessons l), '[]'::jsonb),
+    'homework',    coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from public.homework x), '[]'::jsonb),
+    'submissions', coalesce((select jsonb_agg(to_jsonb(x) order by x.submitted_at desc) from public.homework_submissions x), '[]'::jsonb),
+    'exams',       coalesce((select jsonb_agg(to_jsonb(x) order by x.created_at desc) from public.exams x), '[]'::jsonb),
+    'codes',       coalesce((select jsonb_agg(to_jsonb(k)) from public.list_all_activation_codes() k), '[]'::jsonb)
+  );
+$$;
+
+revoke all on function public.list_all_activation_codes() from public, anon;
+revoke all on function public.student_dashboard() from public, anon;
+revoke all on function public.teacher_dashboard() from public, anon;
+grant execute on function public.list_all_activation_codes() to authenticated;
+grant execute on function public.student_dashboard() to authenticated;
+grant execute on function public.teacher_dashboard() to authenticated;
 
 -- ---------- Row Level Security ----------
 alter table public.profiles             enable row level security;

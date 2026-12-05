@@ -21,12 +21,21 @@
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   var guard = document.documentElement.getAttribute("data-guard") || "";
 
-  // لو الصفحة محمية والوضع حقيقي: اخفي الصفحة لحد ما نتأكد من الحساب
+  // جلسة محفوظة محلياً؟ (بدون أي اتصال بالشبكة)
+  function hasStoredSession() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && /^sb-.*-auth-token$/.test(k)) return true;
+      }
+    } catch (e) { /* ignore */ }
+    return false;
+  }
   var hideStyle = null;
-  if (LIVE && guard) {
-    hideStyle = document.createElement("style");
-    hideStyle.textContent = "html[data-guard] body{visibility:hidden}";
-    document.head.appendChild(hideStyle);
+  var storedSession = LIVE && hasStoredSession();
+  // صفحة محمية ومفيش جلسة: حوّل فوراً قبل ما الصفحة تترسم
+  if (LIVE && guard && !storedSession) {
+    location.replace("login.html?next=" + encodeURIComponent(page));
   }
 
   function uid() {
@@ -146,8 +155,8 @@
     function currentUser() {
       var s = null;
       try { s = JSON.parse(localStorage.getItem(LS_SESSION) || "null"); } catch (e) { s = null; }
-      if (s) return s.id;
-      return guard === "teacher" ? "t-amr" : "s-yousef";
+      if (guard === "teacher") return "t-amr"; // الوضع التجريبي: صفحة المدرس مفتوحة زي ما كانت
+      return s ? s.id : "s-yousef";
     }
     var d = {
       select: function (table, o) {
@@ -213,6 +222,9 @@
             return { id: x.id, code: x.plain, created_at: x.created_at, redeemed_at: x.redeemed_at, redeemed_by_name: who ? who.full_name : null };
           }).sort(function (p, q) { return p.created_at < q.created_at ? 1 : -1; }));
         }
+        if (name === "list_all_activation_codes") {
+          return Promise.resolve(db.activation_codes.map(function (x) { return { id: x.id, course_id: x.course_id, code: x.plain, created_at: x.created_at, redeemed_at: x.redeemed_at, redeemed_by_name: null }; }));
+        }
         if (name === "revoke_activation_code") {
           db.activation_codes = db.activation_codes.filter(function (x) { return !(x.id === a.p_code_id && !x.redeemed_by); });
           save(); return Promise.resolve(null);
@@ -245,6 +257,36 @@
           att.finished_at = nowISO(); att.answers = a.p_answers;
           db.exam_results.push({ id: uid(), exam_id: ex.id, student_id: me, score: sc, taken_at: nowISO(), notes: null });
           save(); return Promise.resolve(sc);
+        }
+        if (name === "student_dashboard" || name === "teacher_dashboard") {
+          var me2 = db.profiles.filter(function (p) { return p.id === me; })[0] || null;
+          var out2 = { profile: me2 };
+          if (name === "student_dashboard") {
+            out2.courses = db.courses.slice();
+            out2.enrollments = db.enrollments.filter(function (e) { return e.student_id === me; });
+            out2.lessons = db.lessons.map(function (l) { return { id: l.id, course_id: l.course_id }; });
+            out2.progress = db.lesson_progress.filter(function (x) { return x.student_id === me; });
+            out2.exams = db.exams.slice();
+            out2.results = db.exam_results.filter(function (x) { return x.student_id === me; });
+            out2.attempts = db.exam_attempts.filter(function (x) { return x.student_id === me; });
+            out2.homework = db.homework.slice();
+            out2.submissions = db.homework_submissions.filter(function (x) { return x.student_id === me; });
+          } else {
+            out2.courses = db.courses.filter(function (c) { return c.teacher_id === me; });
+            var ids = out2.courses.map(function (c) { return c.id; });
+            out2.enrollments = db.enrollments.filter(function (e) { return ids.indexOf(e.course_id) !== -1; }).sort(function (a, b) { return a.enrolled_at < b.enrolled_at ? 1 : -1; });
+            out2.profiles = db.profiles.slice();
+            out2.lessons = db.lessons.filter(function (l) { return ids.indexOf(l.course_id) !== -1; });
+            out2.homework = db.homework.filter(function (h) { return ids.indexOf(h.course_id) !== -1; });
+            var hids = out2.homework.map(function (h) { return h.id; });
+            out2.submissions = db.homework_submissions.filter(function (x) { return hids.indexOf(x.homework_id) !== -1; });
+            out2.exams = db.exams.filter(function (x) { return ids.indexOf(x.course_id) !== -1; });
+            out2.codes = db.activation_codes.filter(function (x) { return ids.indexOf(x.course_id) !== -1; }).map(function (x) {
+              var who = db.profiles.filter(function (p) { return p.id === x.redeemed_by; })[0];
+              return { id: x.id, course_id: x.course_id, code: x.plain, created_at: x.created_at, redeemed_at: x.redeemed_at, redeemed_by_name: who ? who.full_name : null };
+            });
+          }
+          return Promise.resolve(JSON.parse(JSON.stringify(out2)));
         }
         return Promise.reject(fail("عملية غير معروفة: " + name));
       }
@@ -335,6 +377,11 @@
     }
   };
   var driver = LIVE ? remoteDriver : localDriver;
+  // حمّل مكتبة supabase-js بالتوازي مع تحميل الصفحة، بس في الصفحات اللي محتاجاها
+  // (لوحات، دخول/تسجيل، تفعيل) أو لو في جلسة محفوظة. الصفحات العامة من غير جلسة مبتحمّلهاش.
+  if (LIVE && (storedSession || /^(login|register|dashboard|teacher|course|activate)\.html$/.test(page))) {
+    loadSupabase().catch(function () { });
+  }
 
   /* =========================================================
      الحساب والجلسة
@@ -352,6 +399,7 @@
         if (!s) return Promise.resolve(null);
         return driver.select("profiles", { eq: { id: s.id } }).then(function (r) { profileCache = r[0] || null; return profileCache; });
       }
+      if (!storedSession) return Promise.resolve(null);
       return loadSupabase().then(function () { return sb.auth.getSession(); }).then(function (res) {
         var sess = res.data && res.data.session;
         if (!sess) return null;
@@ -398,6 +446,11 @@
       if (!LIVE) { localStorage.removeItem(LS_SESSION); return Promise.resolve(); }
       return loadSupabase().then(function () { return sb.auth.signOut(); }).then(function () { return null; });
     },
+    // الوضع التجريبي بس: الطالب التجريبي لو مفيش جلسة (زي ما الموقع كان بيفتح لوحة الطالب مباشرة)
+    demoUser: function () {
+      if (LIVE) return Promise.resolve(null);
+      return driver.select("profiles", { eq: { id: "s-yousef" } }).then(function (r) { return r[0] || null; });
+    },
     resetPassword: function (phone) {
       // لا يوجد بريد حقيقي: إعادة التعيين بتتم بالمدرس (واتساب). نرجّع رسالة واضحة.
       return Promise.resolve({ manual: true });
@@ -410,18 +463,18 @@
     }
   };
 
-  /* حارس الصفحات: "teacher" أو "student" (أي حساب مسجّل) */
+  /* حارس الصفحات: الصفحة بتظهر فوراً والدور بيتأكد في الخلفية (الحماية الحقيقية في قاعدة البيانات) */
   function runGuard() {
     if (!LIVE || !guard) return Promise.resolve(true);
+    if (!storedSession) return Promise.resolve(false);
     var next = encodeURIComponent(page);
     return auth.me().then(function (p) {
       if (!p) { location.replace("login.html?next=" + next); return false; }
       if (guard === "teacher" && p.role !== "teacher") { location.replace("dashboard.html"); return false; }
-      if (hideStyle) hideStyle.remove();
       return true;
     }).catch(function () { location.replace("login.html?next=" + next); return false; });
   }
-  var guardPromise = runGuard();
+  var guardPromise = (page === "dashboard.html" || page === "teacher.html") ? Promise.resolve(true) : runGuard();
 
   /* =========================================================
      واجهة البيانات (نفس الدوال في الوضعين)
@@ -563,6 +616,29 @@
       attempts: function () { return driver.select("exam_attempts"); }
     },
     progress: { list: function () { return driver.select("lesson_progress"); } },
+    // طلب واحد لكل لوحة (RPC). لو الدالة مش موجودة في القاعدة نرجع لطلبات متوازية.
+    boot: {
+      student: function () {
+        return driver.rpc("student_dashboard", {}).catch(function () {
+          return Promise.all([auth.me(), driver.select("courses"), driver.select("enrollments"), driver.select("lessons"), driver.select("lesson_progress"),
+            driver.select("exams"), driver.select("exam_results"), driver.select("exam_attempts"), driver.select("homework"), driver.select("homework_submissions")]).then(function (r) {
+            var id = r[0] && r[0].id;
+            var own = function (rows) { return rows.filter(function (x) { return x.student_id === id; }); };
+            return { profile: r[0], courses: r[1], enrollments: own(r[2]), lessons: r[3], progress: own(r[4]), exams: r[5], results: own(r[6]), attempts: own(r[7]), homework: r[8], submissions: own(r[9]) };
+          });
+        });
+      },
+      teacher: function () {
+        return driver.rpc("teacher_dashboard", {}).catch(function () {
+          return Promise.all([auth.me(), driver.select("courses"), driver.select("enrollments", { order: ["enrolled_at", false] }), driver.select("profiles"), driver.select("lessons"),
+            driver.select("homework", { order: ["created_at", false] }), driver.select("homework_submissions", { order: ["submitted_at", false] }), driver.select("exams", { order: ["created_at", false] }),
+            driver.rpc("list_all_activation_codes", {}).catch(function () { return []; })]).then(function (r) {
+            var mine = r[1].filter(function (c) { return !r[0] || c.teacher_id === r[0].id; });
+            return { profile: r[0], courses: mine, enrollments: r[2], profiles: r[3], lessons: r[4], homework: r[5], submissions: r[6], exams: r[7], codes: r[8] };
+          });
+        });
+      }
+    },
     // وصول عام لباقي الجداول (إعلانات، حضور، مدفوعات، اشتراكات) والـ RLS بيحمي الصلاحيات
     table: function (name) {
       return {
