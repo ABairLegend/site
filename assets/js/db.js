@@ -490,7 +490,7 @@
           var file = f.file || null;
           var up = Promise.resolve(null);
           if (file) {
-            if (file.size > 10 * 1024 * 1024) return Promise.reject(fail("الملف أكبر من 10 ميجا"));
+            if (file.size > 20 * 1024 * 1024) return Promise.reject(fail("الملف أكبر من 20 ميجا"));
             if (LIVE) {
               up = call("POST", "files/homework", undefined, { raw: file, headers: { "content-type": file.type || "application/octet-stream", "x-homework-id": hw.id, "x-filename": encodeURIComponent(file.name) } }).then(function (j) { return j.key; });
             } else {

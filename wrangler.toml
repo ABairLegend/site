@@ -8,9 +8,9 @@ database_name = "abairlegend"
 database_id = "5b3b95b5-e9a0-422b-ab16-73478bff053f"
 migrations_dir = "d1/migrations"
 
-# R2 is not enabled on the account yet. Uncomment after enabling R2:
-# [[r2_buckets]]
+# Workers KV namespace for homework files (free plan). Put the namespace id here after creating it.
+# [[kv_namespaces]]
 # binding = "FILES"
-# bucket_name = "abairlegend-homework"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"
 
-# Secret (not in this file): wrangler pages secret put SESSION_SECRET --project-name abairlegend-site
+# Secret (not in this file): SESSION_SECRET (wrangler pages secret put)

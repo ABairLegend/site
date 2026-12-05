@@ -14,7 +14,7 @@ const wrap=(sql,args=[])=>({
 const files=new Map();
 const env={SESSION_SECRET:"x".repeat(40),
  DB:{prepare:(s)=>wrap(s),batch:async(st)=>{sqlite.exec("BEGIN");try{const o=st.map(s=>s._run());sqlite.exec("COMMIT");return o}catch(e){sqlite.exec("ROLLBACK");throw e}}},
- FILES:{put:async(k,b,o)=>files.set(k,{b,o}),get:async(k)=>files.has(k)?{body:files.get(k).b,httpMetadata:files.get(k).o}:null}};
+ FILES:{put:async(k,b,o)=>{if(env.failKV)throw new Error("kv down");files.set(k,{b,o})},getWithMetadata:async(k)=>files.has(k)?{value:files.get(k).b,metadata:files.get(k).o.metadata}:{value:null,metadata:null}}}; // KV emulation
 const {onRequest}=await import("../functions/api/[[route]].js");
 class Jar{c="";}
 async function req(jar,method,path,body,extra={}){
@@ -83,12 +83,15 @@ r=await req(T,"POST","t/homework",{rows:{course_id:cid,title:"HW1",max_score:10}
 r=await req(S,"POST","t/homework",{rows:{course_id:cid,title:"x"}});ok("student hw create denied",r.s===403,r);
 r=await req(S,"POST","files/homework",undefined,{raw:new Uint8Array([1,2,3]),headers:{"content-type":"application/pdf","x-homework-id":hid,"x-filename":"a%20b.pdf","content-length":"3"}});ok("upload",r.s===200&&r.j.key,r);
 const key=r.j.key;
+r=await req(S,"POST","files/homework",undefined,{raw:new Uint8Array([1]),headers:{"content-type":"application/pdf","x-homework-id":hid,"content-length":String(21*1024*1024)}});ok("over 20MiB",r.s===400&&r.j.error.includes("20"),r);
+r=await req(S,"POST","files/homework",undefined,{raw:new Uint8Array([1]),headers:{"content-type":"text/html","x-homework-id":hid,"content-length":"1"}});ok("bad type",r.s===400,r);
+env.failKV=true;r=await req(S,"POST","files/homework",undefined,{raw:new Uint8Array([1]),headers:{"content-type":"application/pdf","x-homework-id":hid,"content-length":"1"}});ok("kv write fail clear",r.s===502,r);env.failKV=false;
 r=await req(S2,"POST","files/homework",undefined,{raw:new Uint8Array([1]),headers:{"content-type":"application/pdf","x-homework-id":hid,"content-length":"1"}});ok("upload not enrolled",r.s===403,r);
 r=await req(S,"PUT","t/homework_submissions",{row:{homework_id:hid,answer_text:"ans",file_url:key,score:10},keys:["homework_id","student_id"]});ok("submit ignores score",r.s===200&&r.j.data[0].score===null,r);
 const subid=r.j.data[0].id;
 r=await req(S,"PATCH","t/homework_submissions",{eq:{id:subid},patch:{score:10}});ok("self-grade blocked",r.s===403,r);
 r=await req(T,"PATCH","t/homework_submissions",{eq:{id:subid},patch:{score:8,feedback:"good"}});ok("grade",r.s===200&&r.j.data[0].score===8&&r.j.data[0].graded_at,r);
-let d=await onRequest({request:new Request("https://x.test/api/files?key="+encodeURIComponent(key),{headers:{cookie:T.c}}),env,params:{route:["files"]}});ok("teacher download",d.status===200&&d.headers.get("x-content-type-options")==="nosniff",d.status);
+let d=await onRequest({request:new Request("https://x.test/api/files?key="+encodeURIComponent(key),{headers:{cookie:T.c}}),env,params:{route:["files"]}});ok("teacher download",d.status===200&&d.headers.get("content-type")==="application/pdf"&&(await d.arrayBuffer()).byteLength===3&&d.headers.get("x-content-type-options")==="nosniff",d.status);
 d=await onRequest({request:new Request("https://x.test/api/files?key="+encodeURIComponent(key),{headers:{cookie:S2.c}}),env,params:{route:["files"]}});ok("other download denied",d.status===403,d.status);
 // exams
 r=await req(T,"POST","t/exams",{rows:{course_id:cid,title:"E1",duration_min:30,max_score:100}});const eid=r.j.data[0].id;

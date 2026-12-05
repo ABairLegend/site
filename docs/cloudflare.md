@@ -1,6 +1,6 @@
-# Deploying on Cloudflare (Pages + D1 + R2)
+# Deploying on Cloudflare (Pages + D1 + KV)
 
-Everything runs on Cloudflare: static site on Pages, `/api/*` as Pages Functions (`functions/`), data in D1, homework uploads in R2. No Supabase, no build step.
+Everything runs on Cloudflare: static site on Pages, `/api/*` as Pages Functions (`functions/`), data in D1, homework uploads in Workers KV (free plan, hard quota, no card). No Supabase, no build step.
 
 ## One-time setup
 
@@ -9,7 +9,7 @@ npm i -g wrangler && wrangler login
 
 # 1. Database and bucket
 wrangler d1 create abairlegend            # copy the database_id into wrangler.toml
-wrangler r2 bucket create abairlegend-homework
+wrangler kv namespace create FILES          # copy the id into wrangler.toml
 
 # 2. Schema
 wrangler d1 migrations apply abairlegend --remote
@@ -21,7 +21,7 @@ wrangler pages project create abairlegend-site --production-branch main
 
 In the dashboard, Pages project > Settings > Functions, add bindings (they are also read from wrangler.toml):
 - D1 database binding `DB` -> `abairlegend`
-- R2 bucket binding `FILES` -> `abairlegend-homework`
+- KV namespace binding `FILES` -> the namespace created above
 
 Set the session secret (32+ random characters, keep it private):
 
@@ -42,7 +42,7 @@ wrangler d1 execute abairlegend --remote --command "UPDATE profiles SET role='te
 Push to `main` (if the repo is connected) or `wrangler pages deploy .`.
 
 ## API token (only if deploying from CI)
-Create a token with: Account > Cloudflare Pages: Edit, D1: Edit, Workers R2 Storage: Edit. You also need the Account ID.
+Create a token with: Account > Cloudflare Pages: Edit, D1: Edit, Workers KV Storage: Edit. You also need the Account ID.
 
 ## Demo mode
 On `*.github.io`, or when `/api` does not answer, the site runs in demo mode (local browser data). Force it anywhere with `localStorage.abl_force_demo = 1`.
@@ -64,4 +64,4 @@ On `*.github.io`, or when `/api` does not answer, the site runs in demo mode (lo
 6. Homework upload as student, download as the course teacher, 403 for another student.
 
 ## Current deployment
-Pages project `abairlegend-site` (direct upload, https://abairlegend-site.pages.dev), D1 `abairlegend` (id in wrangler.toml), SESSION_SECRET set. R2 is not enabled yet: homework upload/download return 503 until the `FILES` binding exists. To redeploy: `wrangler pages deploy . --project-name abairlegend-site --branch main` from a copy without .git.
+Pages project `abairlegend-site` (direct upload, https://abairlegend-site.pages.dev), D1 `abairlegend`, SESSION_SECRET set. Homework files use the KV binding `FILES` (max 20 MiB per file). Until it is bound, upload/download return 503. Redeploy: `wrangler pages deploy . --project-name abairlegend-site --branch main` from a copy without .git.

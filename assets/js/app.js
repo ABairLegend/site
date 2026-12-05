@@ -352,7 +352,7 @@
     var existing = subByHw[h.id];
     openDialog({
       title: h.title, icon: "i-upload", danger: false, confirmText: "تسليم",
-      text: h.details || "اكتب حلك أو ارفع صورة/ملف (حد أقصى 10 ميجا).",
+      text: h.details || "اكتب حلك أو ارفع صورة/ملف (حد أقصى 20 ميجا).",
       fields: [
         { name: "text", label: "الحل (اختياري لو هترفع ملف)", type: "textarea", value: existing ? existing.answer_text : "", rows: 4 },
         { name: "file", label: "ملف الحل (صورة أو PDF)", type: "file", accept: "image/*,application/pdf" }
