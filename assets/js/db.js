@@ -1,42 +1,32 @@
 /* =========================================================
-   منصة أ. عمرو وحيد: طبقة البيانات الوحيدة (Supabase أو وضع تجريبي)
+   منصة أ. عمرو وحيد: طبقة البيانات الوحيدة (Cloudflare API أو وضع تجريبي)
    ---------------------------------------------------------
-   كل الصفحات بتكلم window.DB بس. لو مفاتيح Supabase فاضية،
-   الموقع بيشتغل في الوضع التجريبي (بيانات محلية في المتصفح) زي ما كان.
+   كل الصفحات بتكلم window.DB بس. على Cloudflare Pages بيكلم /api/* (D1 + R2).
+   على GitHub Pages أو لو الـ API مش شغال، الموقع بيشتغل في الوضع التجريبي
+   (بيانات محلية في المتصفح).
    ========================================================= */
 (function () {
   "use strict";
 
-  /* ---------- الإعدادات: القيمتين دول بس اللي بتتغيّر ---------- */
-  var CONFIG = {
-    SUPABASE_URL: "",       // مثال: https://abcdxyz.supabase.co
-    SUPABASE_ANON_KEY: "",  // مفتاح anon / publishable (عام وآمن يتحط في الموقع)
-    PHONE_EMAIL_DOMAIN: "phone.abairlegend.app", // لا تغيّره بعد أول تسجيل
-    SUPABASE_JS: "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
-  };
-
-  var LIVE = /^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/i.test((CONFIG.SUPABASE_URL || "").trim()) &&
-    (CONFIG.SUPABASE_ANON_KEY || "").trim().length > 20;
+  var host = location.hostname;
+  var forceDemo = false;
+  try { forceDemo = !!(localStorage.getItem("abl_force_demo") || sessionStorage.getItem("abl_demo_fallback")); } catch (e) { /* ignore */ }
+  // القرار متزامن (من غير أي طلب شبكة): أي مكان غير github.io وغير file: بيجرب الـ API
+  var LIVE = /^https?:$/.test(location.protocol) && !/\.github\.io$/i.test(host) && !forceDemo;
 
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   var guard = document.documentElement.getAttribute("data-guard") || "";
 
-  // جلسة محفوظة محلياً؟ (بدون أي اتصال بالشبكة)
-  function hasStoredSession() {
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && /^sb-.*-auth-token$/.test(k)) return true;
-      }
-    } catch (e) { /* ignore */ }
-    return false;
-  }
-  var hideStyle = null;
-  var storedSession = LIVE && hasStoredSession();
-  // صفحة محمية ومفيش جلسة: حوّل فوراً قبل ما الصفحة تترسم
+  // علامة "مسجّل دخول" (الكوكي HttpOnly فمش مقروء من الجافاسكريبت)
+  var SIGNED_KEY = "abl_signed_in";
+  function isSigned() { try { return localStorage.getItem(SIGNED_KEY) === "1"; } catch (e) { return false; } }
+  function setSigned(v) { try { if (v) localStorage.setItem(SIGNED_KEY, "1"); else localStorage.removeItem(SIGNED_KEY); } catch (e) { /* ignore */ } }
+  var storedSession = LIVE && isSigned();
+  // صفحة محمية ومفيش علامة دخول: حوّل فوراً قبل ما الصفحة تترسم
   if (LIVE && guard && !storedSession) {
     location.replace("login.html?next=" + encodeURIComponent(page));
   }
+
 
   function uid() {
     return "id-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -295,98 +285,50 @@
   })();
 
   /* =========================================================
-     سواق Supabase
+     سواق الـ API (Cloudflare Pages Functions)
      ========================================================= */
-  var sb = null;
-  var sbReady = null;
-  function loadSupabase() {
-    if (sbReady) return sbReady;
-    sbReady = new Promise(function (resolve, reject) {
-      function make() {
-        sb = window.supabase.createClient(CONFIG.SUPABASE_URL.trim(), CONFIG.SUPABASE_ANON_KEY.trim(), {
-          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
-        });
-        resolve(sb);
-      }
-      if (window.supabase && window.supabase.createClient) return make();
-      var s = document.createElement("script");
-      s.src = CONFIG.SUPABASE_JS;
-      s.onload = make;
-      s.onerror = function () { reject(fail("مقدرناش نحمّل مكتبة الاتصال. تأكد من الإنترنت وجرب تاني.")); };
-      document.head.appendChild(s);
-    });
-    return sbReady;
-  }
-  function unwrap(res) {
-    if (res.error) {
-      var msg = res.error.message || "حصل خطأ";
-      throw fail(mapError(msg));
-    }
-    return res.data || [];
+  function goDemo() {
+    try { sessionStorage.setItem("abl_demo_fallback", "1"); } catch (e) { /* ignore */ }
+    location.reload();
   }
   function mapError(msg) {
-    if (/invalid or used code/i.test(msg)) return "الكود غلط أو مستخدم قبل كده. تواصل مع الدعم لو متأكد إنه صح.";
-    if (/too many attempts/i.test(msg)) return "محاولات كتير غلط. استنى ساعة وجرب تاني.";
-    if (/Invalid login credentials/i.test(msg)) return "رقم الموبايل أو كلمة المرور غلط.";
-    if (/already registered|already been registered/i.test(msg)) return "الرقم ده مسجل قبل كده. سجل دخولك.";
-    if (/Email not confirmed/i.test(msg)) return "الحساب محتاج تأكيد. راجع إعدادات Supabase (Confirm email لازم تكون مقفولة).";
-    if (/not allowed|permission denied|row-level security/i.test(msg)) return "مش مسموحلك بالعملية دي.";
-    if (/time is over/i.test(msg)) return "وقت الامتحان خلص.";
-    if (/already submitted/i.test(msg)) return "الامتحان ده اتسلم قبل كده.";
-    if (/exam not open/i.test(msg)) return "الامتحان لسه ما فتحش.";
-    if (/exam closed/i.test(msg)) return "الامتحان اتقفل.";
     if (/failed to fetch|networkerror|load failed/i.test(msg)) return "مفيش اتصال بالسيرفر. تأكد من الإنترنت وجرب تاني.";
     return msg;
+  }
+  function call(method, path, body, opts) {
+    opts = opts || {};
+    var init = { method: method, credentials: "same-origin", headers: { "x-abl": "1" } };
+    if (body !== undefined) { init.headers["content-type"] = "application/json"; init.body = JSON.stringify(body); }
+    if (opts.raw) { init.body = opts.raw; Object.keys(opts.headers || {}).forEach(function (k) { init.headers[k] = opts.headers[k]; }); }
+    return fetch("api/" + path, init).then(function (res) {
+      var ct = res.headers.get("content-type") || "";
+      if (res.status === 404 && ct.indexOf("json") < 0 || (res.ok && ct.indexOf("json") < 0)) { goDemo(); return new Promise(function () { }); } // مفيش API هنا
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        if (res.status === 401 && path.indexOf("auth/") !== 0) { setSigned(false); }
+        if (!res.ok) throw fail(j.error || "حصل خطأ");
+        return j;
+      });
+    }, function (e) { throw fail(mapError(String(e && e.message || e))); });
   }
   var remoteDriver = {
     select: function (table, o) {
       o = o || {};
-      return loadSupabase().then(function () {
-        var q = sb.from(table).select("*");
-        var eq = o.eq || {};
-        Object.keys(eq).forEach(function (k) { q = Array.isArray(eq[k]) ? q.in(k, eq[k]) : q.eq(k, eq[k]); });
-        if (o.order) q = q.order(o.order[0], { ascending: o.order[1] !== false });
-        return q;
-      }).then(unwrap);
+      var q = [];
+      if (o.eq) q.push("eq=" + encodeURIComponent(JSON.stringify(o.eq)));
+      if (o.order) q.push("order=" + encodeURIComponent(JSON.stringify(o.order)));
+      return call("GET", "t/" + table + (q.length ? "?" + q.join("&") : "")).then(function (j) { return j.data || []; });
     },
-    insert: function (table, row) {
-      return loadSupabase().then(function () { return sb.from(table).insert(row).select(); }).then(unwrap);
-    },
-    update: function (table, eq, patch) {
-      return loadSupabase().then(function () {
-        var q = sb.from(table).update(patch);
-        Object.keys(eq).forEach(function (k) { q = q.eq(k, eq[k]); });
-        return q.select();
-      }).then(unwrap);
-    },
-    upsert: function (table, row, keys) {
-      return loadSupabase().then(function () { return sb.from(table).upsert(row, { onConflict: keys.join(",") }).select(); }).then(unwrap);
-    },
-    remove: function (table, eq) {
-      return loadSupabase().then(function () {
-        var q = sb.from(table).delete();
-        Object.keys(eq).forEach(function (k) { q = q.eq(k, eq[k]); });
-        return q.select();
-      }).then(unwrap);
-    },
-    rpc: function (name, args) {
-      return loadSupabase().then(function () { return sb.rpc(name, args); }).then(function (res) {
-        if (res.error) throw fail(mapError(res.error.message || ""));
-        return res.data;
-      });
-    }
+    insert: function (table, row) { return call("POST", "t/" + table, { rows: row }).then(function (j) { return j.data || []; }); },
+    update: function (table, eq, patch) { return call("PATCH", "t/" + table, { eq: eq, patch: patch }).then(function (j) { return j.data || []; }); },
+    upsert: function (table, row, keys) { return call("PUT", "t/" + table, { row: row, keys: keys }).then(function (j) { return j.data || []; }); },
+    remove: function (table, eq) { return call("DELETE", "t/" + table, { eq: eq }).then(function (j) { return j.data || []; }); },
+    rpc: function (name, args) { return call("POST", "rpc/" + name, args || {}).then(function (j) { return j.data; }); }
   };
   var driver = LIVE ? remoteDriver : localDriver;
-  // حمّل مكتبة supabase-js بالتوازي مع تحميل الصفحة، بس في الصفحات اللي محتاجاها
-  // (لوحات، دخول/تسجيل، تفعيل) أو لو في جلسة محفوظة. الصفحات العامة من غير جلسة مبتحمّلهاش.
-  if (LIVE && (storedSession || /^(login|register|dashboard|teacher|course|activate)\.html$/.test(page))) {
-    loadSupabase().catch(function () { });
-  }
 
   /* =========================================================
      الحساب والجلسة
      ========================================================= */
-  function phoneToEmail(phone) { return phone + "@" + CONFIG.PHONE_EMAIL_DOMAIN; }
   var profileCache = null;
 
   var auth = {
@@ -400,13 +342,10 @@
         return driver.select("profiles", { eq: { id: s.id } }).then(function (r) { profileCache = r[0] || null; return profileCache; });
       }
       if (!storedSession) return Promise.resolve(null);
-      return loadSupabase().then(function () { return sb.auth.getSession(); }).then(function (res) {
-        var sess = res.data && res.data.session;
-        if (!sess) return null;
-        return sb.from("profiles").select("*").eq("id", sess.user.id).maybeSingle().then(function (r) {
-          profileCache = r.data || null;
-          return profileCache;
-        });
+      return call("GET", "auth/me").then(function (j) {
+        profileCache = j.profile || null;
+        if (!profileCache) setSigned(false);
+        return profileCache;
       });
     },
     signUp: function (f) {
@@ -416,15 +355,8 @@
         profileCache = null;
         return Promise.resolve();
       }
-      return loadSupabase().then(function () {
-        return sb.auth.signUp({
-          email: phoneToEmail(f.phone), password: f.password,
-          options: { data: { full_name: f.fullName, phone: f.phone, parent_phone: f.parentPhone || "", grade: f.grade || "" } }
-        });
-      }).then(function (res) {
-        if (res.error) throw fail(mapError(res.error.message));
-        if (!res.data.session) throw fail("الحساب اتعمل بس محتاج تأكيد. اقفل Confirm email من إعدادات Supabase وجرب تاني.");
-        profileCache = null;
+      return call("POST", "auth/register", { phone: f.phone, password: f.password, fullName: f.fullName, parentPhone: f.parentPhone || "", grade: f.grade || "" }).then(function (j) {
+        setSigned(true); profileCache = j.profile || null;
       });
     },
     signIn: function (f) {
@@ -434,32 +366,33 @@
         profileCache = null;
         return Promise.resolve();
       }
-      return loadSupabase().then(function () {
-        return sb.auth.signInWithPassword({ email: phoneToEmail(f.phone), password: f.password });
-      }).then(function (res) {
-        if (res.error) throw fail(mapError(res.error.message));
-        profileCache = null;
+      return call("POST", "auth/login", { phone: f.phone, password: f.password }).then(function (j) {
+        setSigned(true); profileCache = j.profile || null;
       });
     },
     signOut: function () {
       profileCache = null;
       if (!LIVE) { localStorage.removeItem(LS_SESSION); return Promise.resolve(); }
-      return loadSupabase().then(function () { return sb.auth.signOut(); }).then(function () { return null; });
+      setSigned(false);
+      return call("POST", "auth/logout", {}).then(function () { return null; }, function () { return null; });
     },
-    // الوضع التجريبي بس: الطالب التجريبي لو مفيش جلسة (زي ما الموقع كان بيفتح لوحة الطالب مباشرة)
+    // الوضع التجريبي بس: الطالب التجريبي لو مفيش جلسة
     demoUser: function () {
       if (LIVE) return Promise.resolve(null);
       return driver.select("profiles", { eq: { id: "s-yousef" } }).then(function (r) { return r[0] || null; });
     },
     resetPassword: function (phone) {
-      // لا يوجد بريد حقيقي: إعادة التعيين بتتم بالمدرس (واتساب). نرجّع رسالة واضحة.
+      // إعادة التعيين بتتم بالمدرس (واتساب)
       return Promise.resolve({ manual: true });
     },
-    changePassword: function (newPassword) {
+    // المدرس بيحط كلمة مرور جديدة لطالب (الطالب لازم يكون في كورس عنده)
+    teacherResetPassword: function (phone, password) {
       if (!LIVE) return Promise.resolve();
-      return loadSupabase().then(function () { return sb.auth.updateUser({ password: newPassword }); }).then(function (res) {
-        if (res.error) throw fail(mapError(res.error.message));
-      });
+      return call("POST", "auth/reset-password", { phone: phone, password: password });
+    },
+    changePassword: function (newPassword, current) {
+      if (!LIVE) return Promise.resolve();
+      return call("POST", "auth/change-password", { current: current || "", password: newPassword });
     }
   };
 
@@ -559,11 +492,7 @@
           if (file) {
             if (file.size > 10 * 1024 * 1024) return Promise.reject(fail("الملف أكبر من 10 ميجا"));
             if (LIVE) {
-              var path = me.id + "/" + hw.id + "/" + Date.now() + "-" + file.name.replace(/[^\w.\-]+/g, "_");
-              up = loadSupabase().then(function () { return sb.storage.from("homework").upload(path, file, { upsert: false }); }).then(function (res) {
-                if (res.error) throw fail("فشل رفع الملف: " + res.error.message);
-                return path;
-              });
+              up = call("POST", "files/homework", undefined, { raw: file, headers: { "content-type": file.type || "application/octet-stream", "x-homework-id": hw.id, "x-filename": encodeURIComponent(file.name) } }).then(function (j) { return j.key; });
             } else {
               up = Promise.resolve("demo/" + file.name);
             }
@@ -577,15 +506,12 @@
         });
       },
       grade: function (submissionId, score, feedback) {
-        return driver.update("homework_submissions", { id: submissionId }, { score: Number(score), feedback: feedback || "", graded_at: nowISO() });
+        return driver.update("homework_submissions", { id: submissionId }, { score: Number(score), feedback: feedback || "" });
       },
       fileUrl: function (path) {
         if (!path) return Promise.resolve(null);
         if (!LIVE) return Promise.resolve(null);
-        return loadSupabase().then(function () { return sb.storage.from("homework").createSignedUrl(path, 300); }).then(function (res) {
-          if (res.error) throw fail("مقدرناش نفتح الملف");
-          return res.data.signedUrl;
-        });
+        return Promise.resolve("api/files?key=" + encodeURIComponent(path));
       }
     },
     exams: {
@@ -661,8 +587,7 @@
   window.DB = {
     live: LIVE,
     mode: LIVE ? "live" : "demo",
-    config: { phoneEmailDomain: CONFIG.PHONE_EMAIL_DOMAIN },
-    auth: auth,
+        auth: auth,
     api: api,
     guardReady: guardPromise,
     resetDemo: function () { localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_SESSION); location.reload(); }
