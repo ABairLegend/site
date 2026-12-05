@@ -38,10 +38,16 @@ export const TABLES = {
   lessons: {
     cols: ["id", "course_id", "title", "youtube_id", "position", "duration_sec", "is_free_preview", "created_at"],
     bool: ["is_free_preview"], anon: true,
+    // The outline (titles, order) of published courses is public; the video id is only
+    // returned to enrolled students, the course teacher, or for free-preview lessons.
     select: (u) => {
-      const preview = ["is_free_preview = 1 AND course_id IN (SELECT id FROM courses WHERE is_published = 1)", []];
-      if (!u) return preview;
-      return or(u.role === "teacher" ? teachesSql("course_id", u) : DENY, enrolledSql("course_id", u), preview);
+      const pub = ["course_id IN (SELECT id FROM courses WHERE is_published = 1)", []];
+      return u && u.role === "teacher" ? or(pub, teachesSql("course_id", u)) : pub;
+    },
+    colExprs: (u) => {
+      const open = ["is_free_preview = 1", []];
+      const gate = u ? or(open, u.role === "teacher" ? teachesSql("course_id", u) : DENY, enrolledSql("course_id", u)) : open;
+      return { youtube_id: [`CASE WHEN ${gate[0]} THEN youtube_id END AS youtube_id`, gate[1]] };
     },
     insert: async (env, u, r) => {
       await mustTeach(env, u, r.course_id);
@@ -290,7 +296,13 @@ export async function tSelect(env, u, table, q) {
   const f = filterSql(s, q.eq);
   let order = "";
   if (q.order && s.cols.includes(q.order[0])) order = ` ORDER BY ${q.order[0]} ${q.order[1] === false ? "DESC" : "ASC"}`;
-  const { results } = await env.DB.prepare(`SELECT ${colsSql(s)} FROM ${table} WHERE (${scope[0]}) AND (${f[0]})${order} LIMIT 2000`).bind(...scope[1], ...f[1]).all();
+  let colSql = colsSql(s), colParams = [];
+  if (s.colExprs) {
+    const ex = s.colExprs(u);
+    colSql = s.cols.map((c) => (ex[c] ? ex[c][0] : c)).join(", ");
+    colParams = s.cols.flatMap((c) => (ex[c] ? ex[c][1] : []));
+  }
+  const { results } = await env.DB.prepare(`SELECT ${colSql} FROM ${table} WHERE (${scope[0]}) AND (${f[0]})${order} LIMIT 2000`).bind(...colParams, ...scope[1], ...f[1]).all();
   return results.map((r) => outRow(s, r));
 }
 

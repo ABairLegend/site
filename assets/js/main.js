@@ -23,6 +23,8 @@
     youtube: "",         // TODO
     telegram: "",        // TODO
     tiktok: "",          // TODO
+    vodafone: "",        // TODO: رقم فودافون كاش الحقيقي (يظهر في صفحة التفعيل)
+    instapay: "",        // TODO: عنوان إنستا باي الحقيقي
     appstore: "",        // TODO: لما التطبيق يتنشر
     playstore: ""        // TODO: لما التطبيق يتنشر
   };
@@ -211,11 +213,15 @@
         el.setAttribute("rel", "noopener");
         return;
       }
+      // مفيش رابط متسجّل للعنصر ده: نخفيه بدل زر ميعملش حاجة
       el.setAttribute("data-contact-pending", "");
-      on(el, "click", function (e) {
-        e.preventDefault();
-        toast("الرابط ده هيتضاف قريبًا", "error");
-      });
+      el.hidden = true;
+      el.style.display = "none";
+      var par = el.parentElement;
+      for (var i = 0; i < 2 && par && par.tagName !== "BODY" && par.tagName !== "MAIN"; i++) {
+        var kids = Array.prototype.slice.call(par.children);
+        if (kids.length && kids.every(function (k) { return k.hidden; })) { par.hidden = true; par.style.display = "none"; par = par.parentElement; } else break;
+      }
     });
   }
 
@@ -669,7 +675,8 @@
       current.id = videoId;
       current.title = title || "";
       updateChrome(videoId, title);
-      if (player) {
+      if (!player) boot();
+      else if (player) {
         player.source = {
           type: "video",
           title: title || "",
@@ -681,6 +688,9 @@
 
     // تهيئة Plyr — نفس إعدادات الموقع المرجعي
     function boot() {
+      if (player) return;
+      var embed = $("#coursePlayer");
+      if (embed && current.id) embed.setAttribute("data-plyr-embed-id", current.id);
       if (typeof Plyr === "undefined") {
         if (demoNote) {
           demoNote.innerHTML = '<svg class="icon" style="flex:none"><use href="#i-alert"></use></svg>' +
@@ -774,8 +784,8 @@
       setInterval(move, 4500);
     })();
 
-    boot();
-    updateChrome(current.id, current.title);
+    if (current.id) { boot(); updateChrome(current.id, current.title); }
+    else root.classList.add("is-locked");
   }
 
   function contactUrl(key, text) {
@@ -785,7 +795,7 @@
     }
     return /^https?:\/\//.test(val) ? val : "";
   }
-  window.UI = { toast: toast, copyText: copyText, contactUrl: contactUrl };
+  window.UI = { toast: toast, copyText: copyText, contactUrl: contactUrl, cfg: SITE_CONFIG };
 
   /* ---------- تشغيل ---------- */
   injectSprite();
@@ -799,11 +809,15 @@
     initCodeInput();
     initCopy();
     initForms();
-    initCourseFilters();
-    initLessons();
-    initTabs();
     initModals();
-    initPlayer();
     initStorage();
+    // صفحات الكورسات بتتبني من الداتا الأول (app.js بيحط __pageGate) وبعدين نربط التفاعل
+    var gate = window.__pageGate || Promise.resolve();
+    gate.catch(function () { }).then(function () {
+      initCourseFilters();
+      initLessons();
+      initTabs();
+      initPlayer();
+    });
   });
 })();

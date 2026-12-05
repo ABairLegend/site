@@ -55,7 +55,8 @@ const cid=r.j.data[0].id;
 r=await req(T,"POST","t/lessons",{rows:{course_id:cid,title:"L1",youtube_id:"dQw4w9WgXcQ",position:1}});ok("lesson",r.s===200,r);
 r=await req(new Jar(),"GET","t/courses");ok("anon sees published",r.s===200&&r.j.data.length===1,r);
 r=await req(new Jar(),"GET","t/profiles");ok("anon profiles 401",r.s===401,r);
-r=await req(S,"GET","t/lessons");ok("student w/o enrollment sees 0 lessons",r.j.data.length===0,r);
+r=await req(S,"GET","t/lessons");ok("non-enrolled sees outline but video id masked",r.j.data.length===1&&r.j.data[0].youtube_id===null&&r.j.data[0].title==="L1",r);
+r=await req(new Jar(),"GET","t/lessons");ok("anon outline masked",r.j.data.length===1&&r.j.data[0].youtube_id===null,r);
 // codes
 r=await req(S,"POST","rpc/create_activation_codes",{p_course_id:cid,p_count:2});ok("student cannot create codes",r.s===403,r);
 r=await req(T,"POST","rpc/create_activation_codes",{p_course_id:cid,p_count:3});ok("codes",r.s===200&&r.j.data.length===3&&/^[A-Z2-9]{10}$/.test(r.j.data[0].code),r);
@@ -65,7 +66,7 @@ r=await req(S,"GET","t/activation_codes");ok("codes table closed",r.s===404,r);
 r=await req(S,"POST","rpc/redeem_activation_code",{p_code:"WRONGCODE1"});ok("bad code",r.s===400,r);
 r=await req(S,"POST","rpc/redeem_activation_code",{p_code:codes[0].toLowerCase()});ok("redeem",r.s===200,r);
 r=await req(S2,"POST","rpc/redeem_activation_code",{p_code:codes[0]});ok("reuse",r.s===400,r);
-r=await req(S,"GET","t/lessons");ok("enrolled sees lessons",r.j.data.length===1,r);
+r=await req(S,"GET","t/lessons");ok("enrolled sees video id",r.j.data.length===1&&r.j.data[0].youtube_id==="dQw4w9WgXcQ",r);
 r=await req(S2,"GET","t/enrollments");ok("s2 sees no enrollments",r.j.data.length===0,r);
 r=await req(S,"GET","t/profiles");ok("student sees only self",r.j.data.length===1,r);
 r=await req(T,"GET","t/profiles");ok("teacher sees self+student",r.j.data.length===2,r);

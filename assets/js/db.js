@@ -561,7 +561,12 @@
       results: function () { return driver.select("exam_results", { order: ["taken_at", false] }); },
       attempts: function () { return driver.select("exam_attempts"); }
     },
-    progress: { list: function () { return driver.select("lesson_progress"); } },
+    progress: {
+      list: function () { return driver.select("lesson_progress"); },
+      save: function (lessonId, completed, studentId) {
+        return driver.upsert("lesson_progress", { student_id: studentId, lesson_id: lessonId, completed: !!completed }, ["student_id", "lesson_id"]);
+      }
+    },
     // طلب واحد لكل لوحة (RPC). لو الدالة مش موجودة في القاعدة نرجع لطلبات متوازية.
     boot: {
       student: function () {
@@ -591,7 +596,8 @@
         select: function (o) { return driver.select(name, o); },
         insert: function (r) { return driver.insert(name, r); },
         update: function (eq, p) { return driver.update(name, eq, p); },
-        remove: function (eq) { return driver.remove(name, eq); }
+        remove: function (eq) { return driver.remove(name, eq); },
+        upsert: function (row, keys) { return driver.upsert(name, row, keys); }
       };
     }
   };

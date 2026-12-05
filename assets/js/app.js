@@ -214,12 +214,22 @@
       busy(btn, true);
       DB.auth.me().then(function (p) {
         if (!p) { location.href = "login.html?next=activate.html"; return null; }
-        return DB.api.codes.redeem(code).then(function () {
+        return DB.api.codes.redeem(code).then(function (res) {
           codeInput.classList.remove("is-bad"); codeInput.classList.add("is-ok");
           errorBox.style.display = "none";
           form.style.display = "none";
           successBox.classList.add("is-visible");
           toast("اتفعّل الكورس بنجاح");
+          var cid = res && (res.course_id || (typeof res === "string" ? res : null));
+          return Promise.all([DB.api.courses.list(), cid ? DB.api.lessons.list(cid) : Promise.resolve([])]).then(function (r) {
+            var c = r[0].filter(function (x) { return x.id === cid; })[0];
+            var p = $(".success-box > p", successBox); if (p) p.textContent = "الكورس بقى متاح على حسابك.";
+            if (!c) return;
+            var b = $(".enrolled-mini b", successBox); if (b) b.textContent = c.title;
+            var sp = $(".enrolled-mini span", successBox); if (sp) sp.textContent = (GRADES_LONG[c.grade] || "") + (GRADES_LONG[c.grade] ? " · " : "") + r[1].length + " درس";
+            var im = $(".enrolled-mini img", successBox); if (im) im.src = cover(c);
+            var go = $("a.btn--primary", successBox); if (go) go.href = courseHref(c);
+          }).catch(function () { });
         });
       }).catch(function (err) {
         codeInput.classList.add("is-bad"); codeInput.classList.remove("is-ok");
@@ -279,10 +289,10 @@
           var ids = {}; lessons.forEach(function (l) { if (l.course_id === c.id) ids[l.id] = 1; });
           var d = done.filter(function (p) { return ids[p.lesson_id]; }).length;
           var pct = total ? Math.round(d / total * 100) : 0;
-          return '<div class="progress-item"><div class="progress-item__top"><img src="' + cover(c) + '" alt="">' +
+          return '<a class="progress-item" style="display:block;color:inherit" href="' + courseHref(c) + '"><div class="progress-item__top"><img src="' + cover(c) + '" alt="">' +
             "<div><b>" + esc(c.title) + "</b><span>" + esc(GRADES_LONG[c.grade] || "") + " · " + d + " من " + total + ' درس</span></div><span class="pct">' + pct + '%</span></div>' +
-            '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
-        }).join("") + '<div style="margin-top:16px"><a class="btn btn--primary btn--block" href="course.html">كمّل من حيث ما وقفت</a></div>';
+            '<div class="bar"><i style="width:' + pct + '%"></i></div></a>';
+        }).join("") + '<div style="margin-top:16px"><a class="btn btn--primary btn--block" href="' + courseHref(mine[0]) + '">كمّل من حيث ما وقفت</a></div>';
       }
 
       // الامتحانات
@@ -490,7 +500,7 @@
     var max = Math.max(1, counts[top[0] && top[0].id] || 1);
     $("#topCourses").innerHTML = top.length ? top.map(function (c) {
       var n = counts[c.id] || 0;
-      return '<div class="progress-item"><div class="progress-item__top"><img src="' + cover(c) + '" alt=""><div><b>' + esc(c.title) + "</b><span>" + n + ' طالب</span></div><span class="pct">' + n + '</span></div><div class="bar"><i style="width:' + Math.round(n / max * 100) + '%"></i></div></div>';
+      return '<a class="progress-item" style="display:block;color:inherit" href="' + courseHref(c) + '"><div class="progress-item__top"><img src="' + cover(c) + '" alt=""><div><b>' + esc(c.title) + "</b><span>" + n + ' طالب</span></div><span class="pct">' + n + '</span></div><div class="bar"><i style="width:' + Math.round(n / max * 100) + '%"></i></div></a>';
     }).join("") : '<p class="small muted">أضف كورس عشان يظهر هنا.</p>';
   }
 
@@ -762,12 +772,152 @@
     });
   }
 
+
+  /* =========================================================
+     صفحات الكورسات من الداتا: الرئيسية، قائمة الكورسات، صفحة الكورس
+     ========================================================= */
+  var COVERS = ["course-algebra", "course-trig", "course-geometry", "course-calculus", "course-statics", "course-review"];
+  function coverImg(i) { return "assets/img/" + COVERS[i % COVERS.length] + ".svg"; }
+  function price(c) { return Number(c.price_egp || 0).toFixed(2); }
+  function courseHref(c) { return "course.html?id=" + encodeURIComponent(c.id); }
+  function countBy(lessons) { var m = {}; lessons.forEach(function (l) { m[l.course_id] = (m[l.course_id] || 0) + 1; }); return m; }
+  function loadPublic() {
+    return Promise.all([DB.api.courses.list({ published: true }), DB.api.lessons.all()]).then(function (r) {
+      var pub = r[0].filter(function (c) { return c.is_published; });
+      return { courses: pub, counts: countBy(r[1]), lessons: r[1] };
+    });
+  }
+
+  function initCoursesList() {
+    var list = $("#coursesList");
+    if (!list) return;
+    window.__pageGate = loadPublic().then(function (d) {
+      var empty = $("#coursesEmpty");
+      list.innerHTML = d.courses.map(function (c, i) {
+        var n = d.counts[c.id] || 0;
+        return '<a class="course-row" href="' + courseHref(c) + '" data-course data-grade="' + esc(c.grade || "") + '" data-title="' + esc(c.title) + '" data-price="' + Number(c.price_egp || 0) + '" data-new="' + (d.courses.length - i) + '">' +
+          '<span class="course-row__thumb"><img src="' + coverImg(i) + '" alt=""></span><span class="course-row__main">' +
+          '<span class="course-row__grade">' + esc(GRADES_LONG[c.grade] || c.grade || "") + "</span><h3>" + esc(c.title) + "</h3>" +
+          '<span class="course-row__meta"><span><svg class="icon"><use href="#i-video"></use></svg> ' + n + ' درس</span></span></span>' +
+          '<span class="course-row__side"><span class="price"><bdi>' + price(c) + '</bdi> <small>جنيه</small></span>' +
+          '<span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span></span></a>';
+      }).join("");
+      var cnt = $("#resultsCount"); if (cnt) cnt.textContent = d.courses.length;
+      if (empty) empty.style.display = d.courses.length ? "none" : "block";
+    }).catch(function () {
+      list.innerHTML = '<p class="muted" style="padding:24px;text-align:center">مقدرناش نحمّل الكورسات. جرب تحدّث الصفحة.</p>';
+    });
+  }
+
+  function initHomeCourses() {
+    var grid = $("#courses .courses-grid");
+    if (!grid) return;
+    loadPublic().then(function (d) {
+      var top = d.courses.slice(0, 3);
+      if (!top.length) { grid.innerHTML = '<p class="muted" style="grid-column:1/-1;text-align:center;padding:24px">لسه مفيش كورسات منشورة دلوقتي.</p>'; return; }
+      grid.innerHTML = top.map(function (c, i) {
+        return '<article class="course-card"><a class="course-card__cover" href="' + courseHref(c) + '" aria-label="' + esc(c.title) + '"><img src="' + coverImg(i) + '" alt=""></a>' +
+          '<div class="course-card__body"><span class="course-card__grade"><svg class="icon"><use href="#i-book"></use></svg> ' + esc(GRADES_LONG[c.grade] || c.grade || "") + "</span>" +
+          '<h3><a href="' + courseHref(c) + '">' + esc(c.title) + '</a></h3><div class="course-card__meta"><span><svg class="icon"><use href="#i-video"></use></svg> ' + (d.counts[c.id] || 0) + ' درس</span></div>' +
+          '<div class="course-card__foot"><span class="price"><bdi>' + price(c) + '</bdi> <small>جنيه</small></span>' +
+          '<a class="course-card__go" href="' + courseHref(c) + '" aria-label="تفاصيل الكورس"><svg class="icon"><use href="#i-chevron-left"></use></svg></a></div></div></article>';
+      }).join("");
+    }).catch(function () { });
+  }
+
+  function initCoursePage() {
+    var root = $("[data-player]");
+    var listEl = $("[data-lessons]");
+    if (!root || !listEl) return;
+    var id = new URLSearchParams(location.search).get("id");
+    if (!id) { location.replace("courses.html"); window.__pageGate = new Promise(function () { }); return; }
+    window.__pageGate = Promise.all([
+      DB.api.courses.list({ published: false }), DB.api.lessons.list(id), DB.auth.me(), DB.api.progress.list().catch(function () { return []; }), DB.api.exams.list().catch(function () { return []; }),
+      DB.api.table("enrollments").select().catch(function () { return []; })
+    ]).then(function (r) {
+      var course = r[0].filter(function (c) { return c.id === id; })[0];
+      var lessons = r[1], me = r[2], prog = {}, exams = r[4].filter(function (e) { return e.course_id === id; });
+      if (!course) { document.querySelector("main").innerHTML = '<div class="wrap" style="padding:80px 0;text-align:center"><h1>الكورس مش موجود</h1><p class="muted">ممكن يكون اتشال أو لسه ما اتنشرش.</p><a class="btn btn--primary" href="courses.html" style="margin-top:16px">كل الكورسات</a></div>'; return; }
+      r[3].forEach(function (p) { if (!me || p.student_id === me.id) prog[p.lesson_id] = p; });
+      var enrolled = !!me && r[5].some(function (e) { return e.course_id === id && e.student_id === me.id; });
+      var teacher = !!me && me.role === "teacher" && course.teacher_id === me.id;
+      var access = enrolled || teacher;
+      lessons.sort(function (a, b) { return a.position - b.position; });
+      document.title = course.title + " | منصة أ. عمرو وحيد";
+      var crumb = $(".crumbs span:last-child"); if (crumb) crumb.textContent = course.title;
+      var chip = $(".course-hero .chip"); if (chip) chip.textContent = GRADES_LONG[course.grade] || course.grade || "كورس";
+      var h1 = $(".course-hero h1"); if (h1) h1.textContent = course.title;
+      var desc = $(".course-hero__desc"); if (desc) desc.textContent = course.description || "";
+      var meta = $(".course-hero__meta"); if (meta) meta.innerHTML = '<span><svg class="icon"><use href="#i-video"></use></svg> ' + lessons.length + " درس</span>" + (exams.length ? '<span><svg class="icon"><use href="#i-chart"></use></svg> ' + exams.length + " امتحان</span>" : "");
+      var note = $(".player__demo"); if (note) note.remove();
+      var first = lessons.filter(function (l) { return l.youtube_id; })[0];
+      var done = 0;
+      listEl.setAttribute("data-total", String(lessons.length));
+      var html = lessons.length ? '<div class="lesson-list">' + lessons.map(function (l, i) {
+        var playable = !!l.youtube_id, isDone = !!(prog[l.id] && prog[l.id].completed);
+        if (isDone) done++;
+        return '<article class="lesson' + (isDone ? " is-done" : "") + (first && first.id === l.id ? " is-open is-current" : "") + '" data-lesson-id="' + esc(l.id) + '"' + (playable ? ' data-video="' + esc(l.youtube_id) + '" data-lesson-title="' + esc(l.title) + '"' : "") + '>' +
+          '<div class="lesson__head" tabindex="0"><span class="lesson__num">' + (i + 1) + '</span><span class="lesson__title"><b>' + esc(l.title) + "</b>" + (l.is_free_preview ? "<span>معاينة مجانية</span>" : "") + '</span><span class="lesson__state"><svg class="icon"><use href="#' + (playable ? "i-play" : "i-lock") + '"></use></svg></span></div>' +
+          '<div class="lesson__body"><div class="lesson__actions">' + (playable
+            ? (access ? '<button class="btn ' + (isDone ? "btn--primary" : "btn--soft") + ' btn--sm" type="button" data-complete>' + (isDone ? "تم إنهاء الدرس" : "خلصت الدرس") + "</button>" : "") + '<button class="btn btn--soft btn--sm" type="button" data-play-lesson><svg class="icon"><use href="#i-play"></use></svg> تشغيل الفيديو</button>'
+            : '<a class="btn btn--primary btn--sm" href="activate.html">فعّل الكورس عشان تفتح الدرس</a>') + "</div></div></article>";
+      }).join("") + "</div>" : '<p class="muted" style="padding:24px;text-align:center">لسه مفيش دروس في الكورس ده.</p>';
+      listEl.innerHTML = html;
+      var pt = $("#courseProgressText"), pb = $("#courseProgressBar");
+      var pct = lessons.length ? Math.round(done / lessons.length * 100) : 0;
+      if (pt) pt.textContent = done + " من " + lessons.length + " دروس (" + pct + "%)";
+      if (pb) pb.style.width = pct + "%";
+      if (first) {
+        root.setAttribute("data-video", first.youtube_id); root.setAttribute("data-title", first.title);
+        var emb = $("#coursePlayer"); if (emb) emb.setAttribute("data-plyr-embed-id", first.youtube_id);
+        var tt = $("[data-player-title]", root); if (tt) tt.textContent = first.title;
+      } else {
+        root.removeAttribute("data-video");
+        var lockMsg = $(".lock-box span:not(.ico)", root);
+        if (lockMsg) lockMsg.textContent = access ? "مفيش فيديوهات متاحة لسه." : "فعّل الكورس بكود التفعيل عشان تشوف الدروس.";
+      }
+      var wm = $("#movingWatermark"); if (wm) { if (me) wm.textContent = me.full_name + " • " + me.phone; else wm.remove(); }
+      var about = $('[data-panel="about"]');
+      if (about) about.innerHTML = '<div class="prose"><h2>عن الكورس</h2><p>' + esc(course.description || "مفيش وصف للكورس ده.").replace(/\n/g, "<br>") + "</p></div>";
+      var ex = $('[data-panel="exams"]');
+      if (ex) ex.innerHTML = !access ? '<p class="muted" style="padding:24px;text-align:center">الامتحانات بتظهر بعد تفعيل الكورس.</p>' :
+        exams.length ? '<div class="course-list">' + exams.map(function (e) {
+          return '<a class="course-row" href="dashboard.html" style="cursor:pointer"><span class="course-row__main"><span class="course-row__grade">امتحان</span><h3>' + esc(e.title) + '</h3><span class="course-row__meta"><span><svg class="icon"><use href="#i-clock"></use></svg> ' + (e.duration_min || "—") + ' دقيقة</span></span></span><span class="course-row__side"><span class="course-row__link">ابدأ من لوحتك <svg class="icon"><use href="#i-chevron-left"></use></svg></span></span></a>';
+        }).join("") + "</div>" : '<p class="muted" style="padding:24px;text-align:center">مفيش امتحانات للكورس ده دلوقتي.</p>';
+      var pr = $(".side-card__price b bdi"); if (pr) pr.textContent = price(course);
+      var cta = $$(".side-card > a.btn");
+      if (access) { if (cta[0]) { cta[0].textContent = "كمّل في لوحتي"; cta[0].href = "dashboard.html"; } if (cta[1]) cta[1].remove(); }
+      else if (cta[1] && DB.live) cta[1].remove();
+      var ul = $(".side-card ul");
+      if (ul) ul.innerHTML = [lessons.length + " درس فيديو", "امتحانات إلكترونية بتصحيح فوري", "واجبات بتتصحح بملاحظات", "متابعة تقدمك"].map(function (t) { return '<li><svg class="icon"><use href="#i-check"></use></svg> ' + t + "</li>"; }).join("");
+      var tm = $(".side-card__teacher span:not(.avatar-ring)"); if (tm) tm.textContent = "مدرس رياضيات";
+      var pn = $(".side-card .form-note span"); if (pn) { if (DB.live) pn.parentElement.remove(); }
+      // حفظ التقدّم: capture قبل ما main.js يبدّل شكل الزرار
+      listEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-complete]");
+        if (!b || !me) return;
+        var lesson = b.closest(".lesson");
+        var nowDone = !lesson.classList.contains("is-done");
+        DB.api.progress.save(lesson.getAttribute("data-lesson-id"), nowDone, me.id).catch(function (err) { fail(err); });
+      }, true);
+    }).catch(function (e) { fail(e); });
+  }
+
   /* ---------- تشغيل ---------- */
   document.addEventListener("DOMContentLoaded", function () {
-    if (DB.live) $$("[data-demo-note]").forEach(function (n) { n.remove(); });
+    if (DB.live) {
+      $$("[data-demo-note]").forEach(function (n) { n.remove(); });
+      var cfg = UI.cfg || {};
+      var hint = $("#codeHint"); if (hint) hint.remove();
+      // أرقام الدفع التجريبية متظهرش للطلاب الحقيقيين لحد ما تتحط الأرقام الحقيقية
+      if (!cfg.vodafone && !cfg.instapay) $$(".pay-card").forEach(function (n) { n.remove(); });
+    }
     initAuthForms();
     initLogout();
     initHeaderSession();
+    initCoursesList();
+    initHomeCourses();
+    initCoursePage();
     initActivate();
     initDashboard();
     initTeacher();
