@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مستواي | منصة أ. عمرو وحيد</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header header--solid" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="منصة أ. عمرو وحيد">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a class="nav__link" href="index.html">الرئيسية</a>
+        <a class="nav__link" href="courses.html">الكورسات</a>
+        <a class="nav__link is-active" href="dashboard.html">مستواي</a>
+        <a class="nav__link" href="activate.html">تفعيل كورس</a>
+        <a class="nav__link" href="index.html#contact">تواصل معنا</a>
+      </nav>
+      <div class="site-header__actions">
+        <a class="btn btn--soft btn--sm" href="activate.html">تفعيل كورس</a>
+        <a class="btn btn--ghost btn--sm" href="login.html">
+          <svg class="icon"><use href="#i-logout"></use></svg>
+          خروج
+        </a>
+        <button class="icon-btn burger" type="button" data-drawer-open aria-label="فتح القائمة" aria-controls="drawer">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="dash-head">
+      <div class="wrap dash-head__row">
+        <div>
+          <span class="chip chip--dark">لوحة الطالب</span>
+          <h1>أهلاً، يوسف</h1>
+          <p>الصف الثالث الثانوي · آخر دخول النهاردة 4:20 م</p>
+        </div>
+        <div class="dash-head__actions">
+          <div class="dash-head__user">
+            <span class="ava">ي.أ</span>
+            <div>
+              <b>يوسف أحمد محمود</b>
+              <span>01012345678</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="stats-grid" style="margin-bottom:20px">
+          <div class="stat-card">
+            <span class="ico"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <div><b>2</b><span>كورسات مفعلة</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="ico ico--green"><svg class="icon"><use href="#i-check-circle"></use></svg></span>
+            <div><b>34</b><span>درس مكتمل</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="ico ico--blue"><svg class="icon"><use href="#i-file"></use></svg></span>
+            <div><b>5</b><span>امتحانات</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="ico ico--gold"><svg class="icon"><use href="#i-trophy"></use></svg></span>
+            <div><b>92%</b><span>أعلى درجة</span></div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-stack">
+            <!-- كورساتي -->
+            <div class="panel">
+              <div class="panel__head">
+                <h2>كورساتي</h2>
+                <a href="courses.html">كل الكورسات <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-item__top">
+                  <img src="assets/img/course-calculus.svg" alt="غلاف كورس التفاضل والتكامل">
+                  <div>
+                    <b>التفاضل والتكامل — منهج كامل</b>
+                    <span>الصف الثالث الثانوي · 24 من 36 درس</span>
+                  </div>
+                  <span class="pct">68%</span>
+                </div>
+                <div class="bar"><i style="width:68%"></i></div>
+              </div>
+
+              <div class="progress-item">
+                <div class="progress-item__top">
+                  <img src="assets/img/course-statics.svg" alt="غلاف كورس الاستاتيكا">
+                  <div>
+                    <b>الاستاتيكا — القوى والاتزان</b>
+                    <span>الصف الثالث الثانوي · 10 من 22 درس</span>
+                  </div>
+                  <span class="pct">45%</span>
+                </div>
+                <div class="bar"><i style="width:45%"></i></div>
+              </div>
+
+              <div style="margin-top:16px">
+                <a class="btn btn--primary btn--block" href="course.html">كمّل من حيث ما وقفت</a>
+              </div>
+            </div>
+
+            <!-- الامتحانات -->
+            <div class="panel">
+              <div class="panel__head">
+                <h2>أقرب امتحانات</h2>
+                <span class="chip chip--line">امتحانات إلكترونية</span>
+              </div>
+
+              <div class="list-row">
+                <span class="ico"><svg class="icon"><use href="#i-file"></use></svg></span>
+                <div><b>امتحان التفاضل — الوحدة الرابعة</b><span>الخميس 11 ديسمبر · 45 دقيقة · محاولة واحدة</span></div>
+                <span class="list-row__end" style="margin-inline-start:auto">
+                  <button class="btn btn--soft btn--sm" type="button" data-soon>ابدأ</button>
+                </span>
+              </div>
+              <div class="list-row">
+                <span class="ico"><svg class="icon"><use href="#i-file"></use></svg></span>
+                <div><b>امتحان شامل — الاستاتيكا</b><span>السبت 13 ديسمبر · 30 دقيقة · محاولتان</span></div>
+                <span class="list-row__end" style="margin-inline-start:auto">
+                  <button class="btn btn--soft btn--sm" type="button" data-soon>ابدأ</button>
+                </span>
+              </div>
+            </div>
+
+            <!-- الواجبات -->
+            <div class="panel">
+              <div class="panel__head">
+                <h2>الواجبات</h2>
+                <a href="#" data-soon>كل الواجبات <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
+              </div>
+
+              <div class="list-row">
+                <span class="ico" style="background:var(--success-soft);color:var(--success)"><svg class="icon"><use href="#i-check"></use></svg></span>
+                <div>
+                  <b>واجب الوحدة الثالثة — مشتقات الدوال المثلثية</b>
+                  <span>اتصحح · تعليق: ممتاز، راجع بس إشارة السالب في السؤال 4</span>
+                </div>
+                <span class="list-row__end"><b>18 / 20</b></span>
+              </div>
+
+              <div class="list-row">
+                <span class="ico" style="background:var(--warn-soft);color:#b8791a"><svg class="icon"><use href="#i-clock"></use></svg></span>
+                <div>
+                  <b>واجب الاستاتيكا — اتزان القوى المتلاقية</b>
+                  <span>لسه ماسلمتش · آخر ميعاد: الجمعة 12 ديسمبر</span>
+                </div>
+                <span class="list-row__end">
+                  <button class="btn btn--primary btn--sm" type="button" data-soon>ارفع الحل</button>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-stack">
+            <div class="panel">
+              <div class="panel__head"><h2>نتائجي</h2></div>
+              <div class="result-row">
+                <div><b>امتحان الباب الثالث</b><br><span>2 ديسمبر</span></div>
+                <span class="score">92%</span>
+              </div>
+              <div class="result-row">
+                <div><b>امتحان الاستاتيكا 1</b><br><span>28 نوفمبر</span></div>
+                <span class="score">85%</span>
+              </div>
+              <div class="result-row">
+                <div><b>امتحان الوحدة الثانية</b><br><span>21 نوفمبر</span></div>
+                <span class="score">74%</span>
+              </div>
+              <div class="result-row">
+                <div><b>امتحان تجريبي شامل</b><br><span>14 نوفمبر</span></div>
+                <span class="score is-low">68%</span>
+              </div>
+              <a class="btn btn--soft btn--block" href="#" data-soon style="margin-top:14px">شوف كل النتائج</a>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head"><h2>ملاحظة المدرس</h2></div>
+              <p class="small muted" style="line-height:1.9">
+                مستواك في التفاضل كويس، لكن محتاج تدريب أكتر على مسائل التطبيقات. راجع امتحان الوحدة الرابعة وحاول تحل تاني قبل الامتحان الجاي.
+              </p>
+              <div class="divider" style="height:1px;background:var(--line);margin:14px 0"></div>
+              <div class="side-card__teacher">
+                <span class="avatar-ring"><span>ع.و</span></span>
+                <div>
+                  <b>أ. عمرو وحيد</b>
+                  <span>مدرس الرياضيات</span>
+                </div>
+              </div>
+              <a class="btn btn--soft btn--block" href="#" data-soon style="margin-top:12px">
+                <svg class="icon"><use href="#i-whatsapp"></use></svg>
+                كلّم المدرس
+              </a>
+            </div>
+
+            <div class="panel" style="background:linear-gradient(160deg,#0d1b30,#08111f);border-color:#1b2a41">
+              <h2 style="color:#fff;font-size:16px">عندك كود كورس؟</h2>
+              <p class="small" style="color:rgba(255,255,255,.55);margin:6px 0 14px">فعّله هيظهر هنا فوراً مع باقي كورساتك.</p>
+              <a class="btn btn--primary btn--block" href="activate.html">تفعيل كورس بالكود</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__bar" style="border-top:none;padding:22px 0">
+      <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <span>© 2025 منصة أ. عمرو وحيد — جميع الحقوق محفوظة</span>
+        <span style="display:flex;gap:16px">
+          <a href="index.html">الرئيسية</a>
+          <a href="courses.html">الكورسات</a>
+          <a href="#" data-soon>سياسة الخصوصية</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-soon aria-label="تواصل على واتساب">
+    <svg class="icon"><use href="#i-whatsapp"></use></svg>
+  </a>
+</body>
+</html>

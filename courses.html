@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الكورسات | منصة أ. عمرو وحيد</title>
+  <meta name="description" content="كل كورسات الرياضيات للمرحلة الإعدادية والثانوية على منصة أ. عمرو وحيد.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header header--solid" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="منصة أ. عمرو وحيد">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a class="nav__link" href="index.html">الرئيسية</a>
+        <a class="nav__link is-active" href="courses.html">الكورسات</a>
+        <a class="nav__link" href="index.html#about">عن المدرس</a>
+        <a class="nav__link" href="index.html#how">طريقة الاشتراك</a>
+        <a class="nav__link" href="index.html#contact">تواصل معنا</a>
+      </nav>
+      <div class="site-header__actions">
+        <a class="btn btn--ghost btn--sm" href="login.html">دخول</a>
+        <a class="btn btn--primary btn--sm" href="register.html">حساب جديد</a>
+        <button class="icon-btn burger" type="button" data-drawer-open aria-label="فتح القائمة" aria-controls="drawer">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="crumbs">
+          <a href="index.html">الرئيسية</a>
+          <svg class="icon"><use href="#i-chevron-left"></use></svg>
+          <span>الكورسات</span>
+        </div>
+        <div class="page-head__row">
+          <div>
+            <h1>الكورسات التعليمية</h1>
+            <p>كل المناهج والمراجعات مقسّمة لكورسات. اختار صفك، شوف محتوى الكورس، وفعّله بكود التفعيل.</p>
+            <div class="page-head__bar"></div>
+          </div>
+          <a class="btn btn--soft" href="activate.html">
+            <svg class="icon"><use href="#i-tag"></use></svg>
+            عندي كود تفعيل
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--tight" data-courses-page>
+      <div class="wrap">
+        <div class="filters">
+          <div class="search">
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <input id="courseSearch" type="search" placeholder="ابحث عن كورس..." aria-label="بحث في الكورسات">
+          </div>
+          <select class="select" id="courseSort" aria-label="ترتيب الكورسات">
+            <option value="new">الأحدث</option>
+            <option value="price-asc">الأقل سعراً</option>
+            <option value="price-desc">الأعلى سعراً</option>
+          </select>
+        </div>
+
+        <div class="chips-row" style="margin-bottom:18px">
+          <button class="chip-btn is-active" type="button" data-grade="all">كل الصفوف</button>
+          <button class="chip-btn" type="button" data-grade="prep3">الثالث الإعدادي</button>
+          <button class="chip-btn" type="button" data-grade="sec1">الأول الثانوي</button>
+          <button class="chip-btn" type="button" data-grade="sec2">الثاني الثانوي</button>
+          <button class="chip-btn" type="button" data-grade="sec3">الثالث الثانوي</button>
+        </div>
+
+        <div class="results-bar">
+          <span>عدد الكورسات المتاحة: <b id="resultsCount">8</b></span>
+          <span>كل الأسعار بالجنيه المصري</span>
+        </div>
+
+        <div class="course-list" id="coursesList">
+          <a class="course-row" href="course.html" data-course data-grade="prep3" data-title="الجبر والهندسة الترم الأول" data-price="350" data-new="8">
+            <span class="course-row__thumb"><img src="assets/img/course-algebra.svg" alt="غلاف كورس الجبر والهندسة"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الثالث الإعدادي</span>
+              <h3>الجبر والهندسة — الترم الأول</h3>
+              <span class="course-row__meta">
+                <span><svg class="icon"><use href="#i-video"></use></svg> 24 درس</span>
+                <span><svg class="icon"><use href="#i-clock"></use></svg> 12 ساعة</span>
+                <span><svg class="icon"><use href="#i-chart"></use></svg> 4 امتحانات</span>
+              </span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>350.00</bdi> <small>جنيه</small></span>
+              <span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="course-row" href="course.html" data-course data-grade="prep3" data-title="مراجعة الرياضيات الثالث الإعدادي" data-price="250" data-new="7">
+            <span class="course-row__thumb"><img src="assets/img/course-review.svg" alt="غلاف كورس المراجعة"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الثالث الإعدادي</span>
+              <h3>مراجعة الرياضيات — ليلة الامتحان</h3>
+              <span class="course-row__meta">
+                <span><svg class="icon"><use href="#i-video"></use></svg> 10 دروس</span>
+                <span><svg class="icon"><use href="#i-clock"></use></svg> 6 ساعات</span>
+                <span><svg class="icon"><use href="#i-chart"></use></svg> 3 امتحانات</span>
+              </span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>250.00</bdi> <small>جنيه</small></span>
+              <span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="course-row" href="course.html" data-course data-grade="sec1" data-title="حساب المثلثات من الصفر الأول الثانوي" data-price="400" data-new="6">
+            <span class="course-row__thumb"><img src="assets/img/course-trig.svg" alt="غلاف كورس حساب المثلثات"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الأول الثانوي</span>
+              <h3>حساب المثلثات من الصفر</h3>
+              <span class="course-row__meta">
+                <span><svg class="icon"><use href="#i-video"></use></svg> 18 درس</span>
+                <span><svg class="icon"><use href="#i-clock"></use></svg> 9 ساعات</span>
+                <span><svg class="icon"><use href="#i-chart"></use></svg> 3 امتحانات</span>
+              </span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>400.00</bdi> <small>جنيه</small></span>
+              <span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="course-row" href="course.html" data-course data-grade="sec1" data-title="الجبر الأول الثانوي" data-price="350" data-new="5">
+            <span class="course-row__thumb"><img src="assets/img/course-algebra.svg" alt="غلاف كورس الجبر"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الأول الثانوي</span>
+              <h3>الجبر — الأعداد المركبة والمتتابعات</h3>
+              <span class="course-row__meta">
+                <span><svg class="icon"><use href="#i-video"></use></svg> 22 درس</span>
+                <span><svg class="icon"><use href="#i-clock"></use></svg> 11 ساعة</span>
+                <span><svg class="icon"><use href="#i-chart"></use></svg> 4 امتحانات</span>
+              </span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>350.00</bdi> <small>جنيه</small></span>
+              <span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="course-row" href="course.html" data-course data-grade="sec2" data-title="الجبر الثاني الثانوي" data-price="400" data-new="4">
+            <span class="course-row__thumb"><img src="assets/img/course-algebra.svg" alt="غلاف كورس الجبر الثاني الثانوي"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الثاني الثانوي</span>
+              <h3>الجبر — الدوال واللوغاريتمات</h3>
+              <span class="course-row__meta">
+                <span><svg class="icon"><use href="#i-video"></use></svg> 28 درس</span>
+                <span><svg class="icon"><use href="#i-clock"></use></svg> 14 ساعة</span>
+                <span><svg class="icon"><use href="#i-chart"></use></svg> 5 امتحانات</span>
+              </span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>400.00</bdi> <small>جنيه</small></span>
+              <span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="course-row" href="course.html" data-course data-grade="sec3" data-title="التفاضل والتكامل الثالث الثانوي" data-price="500" data-new="3">
+            <span class="course-row__thumb"><img src="assets/img/course-calculus.svg" alt="غلاف كورس التفاضل والتكامل"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الثالث الثانوي</span>
+              <h3>التفاضل والتكامل — منهج كامل</h3>
+              <span class="course-row__meta">
+                <span><svg class="icon"><use href="#i-video"></use></svg> 36 درس</span>
+                <span><svg class="icon"><use href="#i-clock"></use></svg> 18 ساعة</span>
+                <span><svg class="icon"><use href="#i-chart"></use></svg> 6 امتحانات</span>
+              </span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>500.00</bdi> <small>جنيه</small></span>
+              <span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="course-row" href="course.html" data-course data-grade="sec3" data-title="الاستاتيكا الثالث الثانوي" data-price="450" data-new="2">
+            <span class="course-row__thumb"><img src="assets/img/course-statics.svg" alt="غلاف كورس الاستاتيكا"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الثالث الثانوي</span>
+              <h3>الاستاتيكا — القوى والاتزان</h3>
+              <span class="course-row__meta">
+                <span><svg class="icon"><use href="#i-video"></use></svg> 22 درس</span>
+                <span><svg class="icon"><use href="#i-clock"></use></svg> 11 ساعة</span>
+                <span><svg class="icon"><use href="#i-chart"></use></svg> 4 امتحانات</span>
+              </span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>450.00</bdi> <small>جنيه</small></span>
+              <span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="course-row" href="course.html" data-course data-grade="sec3" data-title="الهندسة الفراغية الثالث الثانوي" data-price="400" data-new="1">
+            <span class="course-row__thumb"><img src="assets/img/course-geometry.svg" alt="غلاف كورس الهندسة الفراغية"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الثالث الثانوي</span>
+              <h3>الهندسة الفراغية</h3>
+              <span class="course-row__meta">
+                <span><svg class="icon"><use href="#i-video"></use></svg> 16 درس</span>
+                <span><svg class="icon"><use href="#i-clock"></use></svg> 8 ساعات</span>
+                <span><svg class="icon"><use href="#i-chart"></use></svg> 3 امتحانات</span>
+              </span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>400.00</bdi> <small>جنيه</small></span>
+              <span class="course-row__link">التفاصيل <svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+            </span>
+          </a>
+        </div>
+
+        <div class="empty" id="coursesEmpty" style="display:none">
+          مفيش كورسات مطابقة للبحث. جرّب كلمة تانية أو اختار صف مختلف.
+        </div>
+
+        <div class="form-note" style="margin-top:22px">
+          <svg class="icon"><use href="#i-info"></use></svg>
+          <span>الأسعار شاملة المحتوى والامتحانات. الكورس بيتفعّل بكود لمدة 6 شهور من تاريخ التفعيل، وكل كود بيتستخدم مرة واحدة.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="منصة أ. عمرو وحيد">
+          <span class="brand__mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+            </svg>
+          </span>
+          <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+        </a>
+        <p>منصة تعليمية متخصصة في رياضيات الإعدادي والثانوي. شرح واضح، امتحانات بتصحيح فوري، ومتابعة حقيقية لمستوى الطالب.</p>
+        <div class="socials" aria-label="حسابات التواصل">
+          <a href="#" data-soon aria-label="فيسبوك"><svg class="icon"><use href="#i-facebook"></use></svg></a>
+          <a href="#" data-soon aria-label="إنستجرام"><svg class="icon"><use href="#i-instagram"></use></svg></a>
+          <a href="#" data-soon aria-label="يوتيوب"><svg class="icon"><use href="#i-youtube"></use></svg></a>
+          <a href="#" data-soon aria-label="تليجرام"><svg class="icon"><use href="#i-telegram"></use></svg></a>
+          <a href="#" data-soon aria-label="تيك توك"><svg class="icon"><use href="#i-tiktok"></use></svg></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>المنصة</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="courses.html">الكورسات</a></li>
+          <li><a href="activate.html">تفعيل كورس</a></li>
+          <li><a href="dashboard.html">مستواي</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>الصفوف</h4>
+        <ul>
+          <li><a href="courses.html">الثالث الإعدادي</a></li>
+          <li><a href="courses.html">الأول الثانوي</a></li>
+          <li><a href="courses.html">الثاني الثانوي</a></li>
+          <li><a href="courses.html">الثالث الثانوي</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>تواصل معنا</h4>
+        <div class="footer__contact-item">
+          <svg class="icon"><use href="#i-whatsapp"></use></svg>
+          <bdi>+20 100 123 4567</bdi>
+        </div>
+        <div class="footer__contact-item">
+          <svg class="icon"><use href="#i-mail"></use></svg>
+          <span>support@amrwaheed.com</span>
+        </div>
+        <div class="app-badges">
+          <a class="app-badge" href="#" data-soon>
+            <svg class="icon"><use href="#i-apple"></use></svg>
+            <div><span>حمّل من</span><b>App Store</b></div>
+          </a>
+          <a class="app-badge" href="#" data-soon>
+            <svg class="icon"><use href="#i-play-store"></use></svg>
+            <div><span>متاح على</span><b>Google Play</b></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <span>© 2025 منصة أ. عمرو وحيد — جميع الحقوق محفوظة</span>
+        <span style="display:flex;gap:16px">
+          <a href="#" data-soon>سياسة الخصوصية</a>
+          <a href="#" data-soon>الشروط والأحكام</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__overlay" data-drawer-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
+      <div class="drawer__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+            </svg>
+          </span>
+          <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+        </a>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="إغلاق القائمة">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <nav class="drawer__nav" aria-label="قائمة الموبايل">
+        <a class="drawer__item" href="index.html">
+          <span class="ico"><svg class="icon"><use href="#i-home"></use></svg></span> الصفحة الرئيسية
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+        <a class="drawer__item is-active" href="courses.html">
+          <span class="ico"><svg class="icon"><use href="#i-book"></use></svg></span> الكورسات
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+        <a class="drawer__item" href="activate.html">
+          <span class="ico"><svg class="icon"><use href="#i-tag"></use></svg></span> تفعيل كورس بالكود
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+        <a class="drawer__item" href="dashboard.html">
+          <span class="ico"><svg class="icon"><use href="#i-chart"></use></svg></span> مستواي
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+        <a class="drawer__item" href="login.html">
+          <span class="ico"><svg class="icon"><use href="#i-login"></use></svg></span> تسجيل الدخول
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+        <a class="drawer__item" href="register.html">
+          <span class="ico"><svg class="icon"><use href="#i-user"></use></svg></span> حساب جديد
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+      </nav>
+      <div class="drawer__foot">
+        <a class="drawer__contact" href="#" data-soon>
+          <span class="ico"><svg class="icon"><use href="#i-whatsapp"></use></svg></span>
+          <div><b>محتاج مساعدة؟</b><span>كلّمنا على واتساب</span></div>
+        </a>
+        <div class="drawer__socials">
+          <a href="#" data-soon aria-label="فيسبوك"><svg class="icon"><use href="#i-facebook"></use></svg></a>
+          <a href="#" data-soon aria-label="إنستجرام"><svg class="icon"><use href="#i-instagram"></use></svg></a>
+          <a href="#" data-soon aria-label="يوتيوب"><svg class="icon"><use href="#i-youtube"></use></svg></a>
+          <a href="#" data-soon aria-label="تليجرام"><svg class="icon"><use href="#i-telegram"></use></svg></a>
+        </div>
+        <div class="drawer__copy">© 2025 منصة أ. عمرو وحيد</div>
+      </div>
+    </aside>
+  </div>
+
+  <a class="wa-float" href="#" data-soon aria-label="تواصل على واتساب">
+    <svg class="icon"><use href="#i-whatsapp"></use></svg>
+  </a>
+</body>
+</html>

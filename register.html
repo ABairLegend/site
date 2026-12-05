@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إنشاء حساب | منصة أ. عمرو وحيد</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <main class="auth">
+    <section class="auth__form-side">
+      <div class="auth__form-wrap">
+        <div class="auth__brand-mobile">
+          <a class="brand" href="index.html">
+            <span class="brand__mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+              </svg>
+            </span>
+            <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+          </a>
+        </div>
+
+        <div class="auth__top">
+          <span class="chip chip--brand">حساب جديد</span>
+          <a class="auth__back" href="index.html">
+            الرئيسية
+            <svg class="icon"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+
+        <h1>إنشاء حساب جديد</h1>
+        <p>دقيقة واحدة وتقدر تبدأ تشوف الكورسات وتفعّل اللي يناسبك.</p>
+
+        <form data-validate data-success="dashboard.html" data-message="تم إنشاء الحساب بنجاح" novalidate>
+          <div class="field">
+            <label for="fullName">الاسم بالكامل</label>
+            <div class="input-wrap">
+              <span class="lead-ico"><svg class="icon"><use href="#i-user"></use></svg></span>
+              <input class="input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="مثال: أحمد محمود علي" required>
+            </div>
+            <span class="err"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="regPhone">رقم الموبايل</label>
+              <div class="input-wrap">
+                <span class="lead-ico"><svg class="icon"><use href="#i-phone-device"></use></svg></span>
+                <input class="input" id="regPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" data-phone required>
+              </div>
+              <span class="err"></span>
+            </div>
+
+            <div class="field">
+              <label for="parentPhone">رقم ولي الأمر</label>
+              <div class="input-wrap">
+                <span class="lead-ico"><svg class="icon"><use href="#i-users"></use></svg></span>
+                <input class="input" id="parentPhone" name="parentPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" data-phone required>
+              </div>
+              <span class="err"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="grade">الصف الدراسي</label>
+            <select class="select-input" id="grade" name="grade" required>
+              <option value="">اختار صفك</option>
+              <option value="prep3">الصف الثالث الإعدادي</option>
+              <option value="sec1">الصف الأول الثانوي</option>
+              <option value="sec2">الصف الثاني الثانوي</option>
+              <option value="sec3">الصف الثالث الثانوي</option>
+            </select>
+            <span class="hint">الصف بيساعدنا نعرض لك الكورسات المناسبة أولاً.</span>
+            <span class="err"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="regPassword">كلمة المرور</label>
+              <div class="input-wrap input-wrap--pass">
+                <span class="lead-ico"><svg class="icon"><use href="#i-lock"></use></svg></span>
+                <input class="input" id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="6" data-min="6" required>
+                <button class="pass-toggle" type="button" data-toggle-pass aria-label="إظهار كلمة المرور">
+                  <svg class="icon"><use href="#i-eye"></use></svg>
+                </button>
+              </div>
+              <span class="hint">6 حروف على الأقل.</span>
+              <span class="err"></span>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">تأكيد كلمة المرور</label>
+              <div class="input-wrap input-wrap--pass">
+                <span class="lead-ico"><svg class="icon"><use href="#i-lock"></use></svg></span>
+                <input class="input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="••••••••" data-match="#regPassword" required>
+                <button class="pass-toggle" type="button" data-toggle-pass aria-label="إظهار كلمة المرور">
+                  <svg class="icon"><use href="#i-eye"></use></svg>
+                </button>
+              </div>
+              <span class="err"></span>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" data-terms required>
+            <span>أوافق على <a href="#" data-soon style="color:var(--brand);font-weight:700">شروط الاستخدام</a> و<a href="#" data-soon style="color:var(--brand);font-weight:700">سياسة الخصوصية</a>، وأتحمل مسؤولية استخدام الحساب.</span>
+          </label>
+
+          <button class="btn btn--primary btn--block btn--lg" type="submit">إنشاء الحساب</button>
+
+          <div class="form-note">
+            <svg class="icon"><use href="#i-shield"></use></svg>
+            <span>بياناتك محفوظة ولا تُستخدم إلا لإدارة حسابك ومتابعة مستواك. بنتحقق من رقم الموبايل قبل تفعيل أي كورس.</span>
+          </div>
+        </form>
+
+        <div class="auth__side-link">عندك حساب بالفعل؟ <a href="login.html">سجل الدخول</a></div>
+        <div class="auth__legal">بعد التسجيل تقدر تفعّل أي كورس بكود التفعيل اللي وصلك من المدرس.</div>
+      </div>
+    </section>
+
+    <aside class="auth__panel">
+      <div class="auth__glow" aria-hidden="true"></div>
+      <a class="brand" href="index.html">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+      </a>
+
+      <div class="auth__quote">
+        <h2>ابدأ صح… <em>والباقي هييجي مع الوقت.</em></h2>
+        <p>أول خطوة إنك تعرف مستواك الحقيقي. بعد التسجيل هتشوف الكورسات المناسبة لصفك، وتقدر تبدأ بدرس مجاني قبل ما تفعّل.</p>
+        <ul class="feature-list">
+          <li><span class="ico"><svg class="icon"><use href="#i-check"></use></svg></span> حساب مجاني — مفيش أي رسوم تسجيل</li>
+          <li><span class="ico"><svg class="icon"><use href="#i-check"></use></svg></span> وصول للدروس المجانية أول ما تسجل</li>
+          <li><span class="ico"><svg class="icon"><use href="#i-check"></use></svg></span> تقرير مستوى لولي الأمر كل أسبوع</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="auth__proof">
+          <div class="stack" aria-hidden="true">
+            <span>ي.أ</span><span>س.م</span><span>م.ح</span>
+          </div>
+          <p><b>+12,000 طالب</b> بيدرسوا على المنصة<br>وتقييمهم 4.9 من 5</p>
+        </div>
+        <div class="auth__panel-foot" style="margin-top:24px">
+          <div class="mini"><b>210</b> فيديو</div>
+          <div class="mini"><b>4.9</b> تقييم</div>
+          <div class="mini"><b>+40</b> امتحان</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

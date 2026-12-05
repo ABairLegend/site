@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة المدرس | منصة أ. عمرو وحيد</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header header--solid" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="منصة أ. عمرو وحيد">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>لوحة المدرس</small></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a class="nav__link is-active" href="teacher.html">لوحة المدرس</a>
+        <a class="nav__link" href="courses.html">الكورسات</a>
+        <a class="nav__link" href="dashboard.html">حساب الطالب</a>
+        <a class="nav__link" href="index.html">الموقع</a>
+      </nav>
+      <div class="site-header__actions">
+        <span class="chip chip--success" style="height:34px">مدرس</span>
+        <a class="btn btn--ghost btn--sm" href="login.html">
+          <svg class="icon"><use href="#i-logout"></use></svg>
+          خروج
+        </a>
+        <button class="icon-btn burger" type="button" data-drawer-open aria-label="فتح القائمة" aria-controls="drawer">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="dash-head">
+      <div class="wrap dash-head__row">
+        <div>
+          <span class="chip chip--dark">مساحة الإدارة</span>
+          <h1>لوحة المدرس</h1>
+          <p>إدارة الكورسات، أكواد التفعيل، ومتابعة الطلاب والمساحة.</p>
+        </div>
+        <div class="dash-head__actions">
+          <a class="btn btn--primary btn--sm" href="#" data-soon>
+            <svg class="icon"><use href="#i-plus"></use></svg>
+            كورس جديد
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div data-tabs="#teacherPanels">
+        <div class="teacher-tabs" role="tablist" aria-label="أقسام لوحة المدرس">
+          <button class="tab is-active" type="button" data-tab="overview" role="tab">نظرة عامة</button>
+          <button class="tab" type="button" data-tab="courses" role="tab">الكورسات</button>
+          <button class="tab" type="button" data-tab="codes" role="tab">أكواد التفعيل <span class="tab-badge">جديد</span></button>
+          <button class="tab" type="button" data-tab="storage" role="tab">المساحة والملفات</button>
+        </div>
+      </div>
+
+      <div id="teacherPanels">
+        <!-- نظرة عامة -->
+        <section class="tab-panel is-active" data-panel="overview">
+          <div class="section section--tight" style="padding-top:24px">
+            <div class="stats-grid" style="margin-bottom:18px">
+              <div class="stat-card">
+                <span class="ico"><svg class="icon"><use href="#i-users"></use></svg></span>
+                <div><b>1,248</b><span>طالب مسجل</span></div>
+              </div>
+              <div class="stat-card">
+                <span class="ico ico--blue"><svg class="icon"><use href="#i-book"></use></svg></span>
+                <div><b>8</b><span>كورسات منشورة</span></div>
+              </div>
+              <div class="stat-card">
+                <span class="ico ico--green"><svg class="icon"><use href="#i-tag"></use></svg></span>
+                <div><b>320</b><span>كود مستخدم</span></div>
+              </div>
+              <div class="stat-card">
+                <span class="ico ico--gold"><svg class="icon"><use href="#i-grid"></use></svg></span>
+                <div><b>3.4 / 10</b><span>جيجا مستخدمة</span></div>
+              </div>
+            </div>
+
+            <div class="dash-grid">
+              <div class="dash-stack">
+                <div class="panel">
+                  <div class="panel__head">
+                    <h2>أحدث الطلاب</h2>
+                    <a href="#" data-soon>كل الطلاب <svg class="icon"><use href="#i-chevron-left"></use></svg></a>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data">
+                      <thead>
+                        <tr><th>الطالب</th><th>الصف</th><th>الكورس</th><th>تاريخ التسجيل</th><th>الحالة</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>يوسف أحمد محمود</td><td>٣ ثانوي</td><td>التفاضل والتكامل</td><td>3 ديسمبر</td>
+                          <td><span class="tag tag--green">مفعّل</span></td>
+                        </tr>
+                        <tr>
+                          <td>سلمى محمد علي</td><td>٣ إعدادي</td><td>الجبر والهندسة</td><td>2 ديسمبر</td>
+                          <td><span class="tag tag--green">مفعّل</span></td>
+                        </tr>
+                        <tr>
+                          <td>عمر خالد حسن</td><td>١ ثانوي</td><td>حساب المثلثات</td><td>1 ديسمبر</td>
+                          <td><span class="tag tag--gold">معلّق</span></td>
+                        </tr>
+                        <tr>
+                          <td>نور الدين مصطفى</td><td>٢ ثانوي</td><td>الجبر</td><td>30 نوفمبر</td>
+                          <td><span class="tag tag--green">مفعّل</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel__head"><h2>أفضل الكورسات</h2></div>
+                  <div class="progress-item">
+                    <div class="progress-item__top">
+                      <img src="assets/img/course-calculus.svg" alt="">
+                      <div><b>التفاضل والتكامل</b><span>312 طالب · 96% إتمام</span></div>
+                      <span class="pct">312</span>
+                    </div>
+                    <div class="bar"><i style="width:96%"></i></div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-item__top">
+                      <img src="assets/img/course-algebra.svg" alt="">
+                      <div><b>الجبر والهندسة</b><span>248 طالب · 81% إتمام</span></div>
+                      <span class="pct">248</span>
+                    </div>
+                    <div class="bar"><i style="width:81%"></i></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-stack">
+                <div class="panel">
+                  <div class="panel__head"><h2>تنبيهات</h2></div>
+                  <div class="list-row">
+                    <span class="ico" style="background:var(--warn-soft);color:#b8791a"><svg class="icon"><use href="#i-alert"></use></svg></span>
+                    <div><b>14 واجب مستني تصحيح</b><span>أقدم واجب من 3 أيام</span></div>
+                  </div>
+                  <div class="list-row">
+                    <span class="ico"><svg class="icon"><use href="#i-tag"></use></svg></span>
+                    <div><b>18 كود لسه متستخدمش</b><span>كورس الجبر — الثالث الإعدادي</span></div>
+                  </div>
+                  <div class="list-row">
+                    <span class="ico" style="background:var(--success-soft);color:var(--success)"><svg class="icon"><use href="#i-check"></use></svg></span>
+                    <div><b>النسخ الاحتياطي آمن</b><span>آخر نسخة: النهاردة 3:00 ص</span></div>
+                  </div>
+                </div>
+
+                <div class="panel" style="background:linear-gradient(160deg,#0d1b30,#08111f);border-color:#1b2a41">
+                  <h2 style="color:#fff;font-size:16px">المساحة قربت من 80%؟</h2>
+                  <p class="small" style="color:rgba(255,255,255,.55);margin:6px 0 14px">افتح تبويب المساحة ونضّف الملفات القديمة بنقرة واحدة.</p>
+                  <button class="btn btn--primary btn--block" type="button" data-goto-tab="storage">افتح إدارة المساحة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- الكورسات -->
+        <section class="tab-panel" data-panel="courses">
+          <div class="section section--tight" style="padding-top:24px">
+            <div class="panel">
+              <div class="panel__head">
+                <h2>الكورسات المنشورة</h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn--soft btn--sm" type="button" data-soon>
+                    <svg class="icon"><use href="#i-edit"></use></svg>
+                    ترتيب الكورسات
+                  </button>
+                  <button class="btn btn--primary btn--sm" type="button" data-soon>
+                    <svg class="icon"><use href="#i-plus"></use></svg>
+                    إضافة كورس
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr><th>الكورس</th><th>الصف</th><th>السعر</th><th>الدروس</th><th>الحالة</th><th></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="cell-course"><img src="assets/img/course-algebra.svg" alt=""><div><b>الجبر والهندسة — الترم الأول</b><span>آخر تعديل: 2 ديسمبر</span></div></div></td>
+                      <td>٣ إعدادي</td><td><bdi>350.00</bdi> جنيه</td><td>9</td>
+                      <td><span class="tag tag--green">منشور</span></td>
+                      <td><div class="row-actions">
+                        <button type="button" aria-label="تعديل" data-soon><svg class="icon"><use href="#i-edit"></use></svg></button>
+                        <button type="button" class="is-danger" aria-label="حذف" data-soon><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <td><div class="cell-course"><img src="assets/img/course-calculus.svg" alt=""><div><b>التفاضل والتكامل — منهج كامل</b><span>آخر تعديل: 1 ديسمبر</span></div></div></td>
+                      <td>٣ ثانوي</td><td><bdi>500.00</bdi> جنيه</td><td>36</td>
+                      <td><span class="tag tag--green">منشور</span></td>
+                      <td><div class="row-actions">
+                        <button type="button" aria-label="تعديل" data-soon><svg class="icon"><use href="#i-edit"></use></svg></button>
+                        <button type="button" class="is-danger" aria-label="حذف" data-soon><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <td><div class="cell-course"><img src="assets/img/course-trig.svg" alt=""><div><b>حساب المثلثات من الصفر</b><span>آخر تعديل: 28 نوفمبر</span></div></div></td>
+                      <td>١ ثانوي</td><td><bdi>400.00</bdi> جنيه</td><td>18</td>
+                      <td><span class="tag tag--green">منشور</span></td>
+                      <td><div class="row-actions">
+                        <button type="button" aria-label="تعديل" data-soon><svg class="icon"><use href="#i-edit"></use></svg></button>
+                        <button type="button" class="is-danger" aria-label="حذف" data-soon><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <td><div class="cell-course"><img src="assets/img/course-review.svg" alt=""><div><b>مراجعة ليلة الامتحان</b><span>آخر تعديل: 25 نوفمبر</span></div></div></td>
+                      <td>٣ ثانوي</td><td><bdi>600.00</bdi> جنيه</td><td>12</td>
+                      <td><span class="tag tag--gray">مسودة</span></td>
+                      <td><div class="row-actions">
+                        <button type="button" aria-label="تعديل" data-soon><svg class="icon"><use href="#i-edit"></use></svg></button>
+                        <button type="button" class="is-danger" aria-label="حذف" data-soon><svg class="icon"><use href="#i-trash"></use></svg></button>
+                      </div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="small muted" style="margin-top:12px">عدد الدروس بيفتح صفحة الكورس، وتقدر تضيف درس برابط يوتيوب غير مدرج — الرابط بيتحقق منه ويتحول لمعرّف الفيديو تلقائياً.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- أكواد التفعيل -->
+        <section class="tab-panel" data-panel="codes">
+          <div class="section section--tight" style="padding-top:24px">
+            <div class="panel">
+              <div class="panel__head">
+                <h2>أكواد التفعيل</h2>
+                <span class="chip chip--brand">320 كود مستخدم من 500</span>
+              </div>
+
+              <div class="generate-box">
+                <div class="field">
+                  <label for="codesCourse">الكورس</label>
+                  <select class="select-input" id="codesCourse">
+                    <option>الجبر والهندسة — الترم الأول</option>
+                    <option>التفاضل والتكامل — منهج كامل</option>
+                    <option>حساب المثلثات من الصفر</option>
+                    <option>مراجعة ليلة الامتحان</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="codesCount">عدد الأكواد</label>
+                  <input class="input" id="codesCount" type="number" value="10" min="1" max="100" inputmode="numeric">
+                </div>
+                <button class="btn btn--primary" type="button" id="generateCodes">
+                  <svg class="icon"><use href="#i-plus"></use></svg>
+                  توليد أكواد
+                </button>
+              </div>
+
+              <div class="selection-bar">
+                <span>الكود 10 حروف وأرقام، وبيتستخدم <b>مرة واحدة فقط</b>.</span>
+                <span class="spacer"></span>
+                <button class="link-btn" type="button" id="downloadCodes">
+                  <svg class="icon" style="width:14px;height:14px;display:inline-block;vertical-align:-2px"><use href="#i-download"></use></svg>
+                  تنزيل CSV
+                </button>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr><th>الكود</th><th>الكورس</th><th>الحالة</th><th>الطالب</th><th></th></tr>
+                  </thead>
+                  <tbody id="codesBody">
+                    <tr>
+                      <td><bdi style="font-weight:800;letter-spacing:1px">K7M2QP9X4A</bdi></td>
+                      <td>الجبر والهندسة</td>
+                      <td><span class="tag tag--red">مستخدم</span></td>
+                      <td>سلمى محمد علي</td>
+                      <td><button class="link-btn" type="button" data-copy="K7M2QP9X4A">نسخ</button></td>
+                    </tr>
+                    <tr>
+                      <td><bdi style="font-weight:800;letter-spacing:1px">N4B8RT2Y6C</bdi></td>
+                      <td>الجبر والهندسة</td>
+                      <td><span class="tag tag--red">مستخدم</span></td>
+                      <td>يوسف أحمد محمود</td>
+                      <td><button class="link-btn" type="button" data-copy="N4B8RT2Y6C">نسخ</button></td>
+                    </tr>
+                    <tr>
+                      <td><bdi style="font-weight:800;letter-spacing:1px">W3S7DF5G9H</bdi></td>
+                      <td>التفاضل والتكامل</td>
+                      <td><span class="tag tag--gray">غير مستخدم</span></td>
+                      <td class="muted">—</td>
+                      <td><button class="link-btn" type="button" data-copy="W3S7DF5G9H">نسخ</button></td>
+                    </tr>
+                    <tr>
+                      <td><bdi style="font-weight:800;letter-spacing:1px">Q1Z9XC3V7B</bdi></td>
+                      <td>التفاضل والتكامل</td>
+                      <td><span class="tag tag--gray">غير مستخدم</span></td>
+                      <td class="muted">—</td>
+                      <td><button class="link-btn" type="button" data-copy="Q1Z9XC3V7B">نسخ</button></td>
+                    </tr>
+                    <tr>
+                      <td><bdi style="font-weight:800;letter-spacing:1px">T6Y2LM8N5P</bdi></td>
+                      <td>حساب المثلثات</td>
+                      <td><span class="tag tag--red">مستخدم</span></td>
+                      <td>عمر خالد حسن</td>
+                      <td><button class="link-btn" type="button" data-copy="T6Y2LM8N5P">نسخ</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- المساحة -->
+        <section class="tab-panel" data-panel="storage">
+          <div class="section section--tight" style="padding-top:24px" data-storage data-base="3468.35">
+            <div class="storage-banner" id="storageBanner">
+              <svg class="icon"><use href="#i-alert"></use></svg>
+              <span>المساحة تحت الحد الآمن. لما تتخطى 80% هيظهرلك تنبيه — وتقدر تحذف الملفات القديمة من هنا.</span>
+            </div>
+
+            <div class="panel" style="margin-bottom:18px">
+              <div class="meter-head">
+                <div>
+                  <b>المساحة المستخدمة</b>
+                  <span id="storageUsedText">3.40 جيجا من 10 جيجا (34%)</span>
+                </div>
+                <span class="chip chip--success">R2 Bucket</span>
+              </div>
+              <div class="meter" id="storageMeter"><i id="storageFill" style="width:34%"></i></div>
+
+              <div class="breakdown">
+                <div class="breakdown-row">
+                  <span class="sw sw--orange"></span>
+                  <div style="flex:1">
+                    <b>صور الواجبات</b> <span>2.31 جيجا · 66%</span>
+                    <div class="mini-bar"><i style="width:66%;background:#e2601a"></i></div>
+                  </div>
+                </div>
+                <div class="breakdown-row">
+                  <span class="sw sw--gold"></span>
+                  <div style="flex:1">
+                    <b>مذكرات PDF</b> <span>1.03 جيجا · 30%</span>
+                    <div class="mini-bar"><i style="width:30%;background:#f7b23b"></i></div>
+                  </div>
+                </div>
+                <div class="breakdown-row">
+                  <span class="sw sw--slate"></span>
+                  <div style="flex:1">
+                    <b>تقدير التوفير لو اتنضفت</b> <span>≈ 240 ميجا</span>
+                    <div class="mini-bar"><i style="width:7%;background:#94a3b8"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <h2>ملفات الواجبات والمذكرات</h2>
+                <select class="select" id="storageFilter" aria-label="فلترة الملفات">
+                  <option value="all">كل الملفات</option>
+                  <option value="old30">أقدم من 30 يوم</option>
+                  <option value="old60">أقدم من 60 يوم</option>
+                  <option value="big">أكبر من 1 ميجا</option>
+                  <option value="pdf">PDF فقط</option>
+                </select>
+              </div>
+
+              <div class="selection-bar">
+                <span>المحدد: <b id="selCount">0</b> ملف</span>
+                <span>الحجم: <b id="selSize">0 ميجا</b></span>
+                <button class="link-btn" type="button" id="selectAllFiles">تحديد الكل المعروض</button>
+                <button class="link-btn" type="button" id="clearSelection">إلغاء التحديد</button>
+                <span class="spacer"></span>
+                <button class="btn btn--danger btn--sm" type="button" id="deleteSelected" disabled>
+                  <svg class="icon"><use href="#i-trash"></use></svg>
+                  حذف المحدد
+                </button>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th class="check-cell"><input type="checkbox" id="checkAll" aria-label="تحديد كل الملفات"></th>
+                      <th>الملف</th>
+                      <th>الطالب</th>
+                      <th>النوع</th>
+                      <th>العمر</th>
+                      <th>الحجم</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-file data-size="0.42" data-age="12" data-type="image">
+                      <td class="check-cell"><input class="file-check" type="checkbox" aria-label="تحديد الملف"></td>
+                      <td>homework_1001_1733.jpg</td><td>أحمد محمود</td><td>صورة واجب</td>
+                      <td>12 يوم</td><td>430 كيلو</td>
+                      <td><div class="row-actions"><button type="button" class="is-danger" data-delete-one aria-label="حذف"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-file data-size="0.51" data-age="34" data-type="image">
+                      <td class="check-cell"><input class="file-check" type="checkbox" aria-label="تحديد الملف"></td>
+                      <td>homework_1002_1740.jpg</td><td>سارة علي</td><td>صورة واجب</td>
+                      <td>34 يوم</td><td>520 كيلو</td>
+                      <td><div class="row-actions"><button type="button" class="is-danger" data-delete-one aria-label="حذف"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-file data-size="0.63" data-age="8" data-type="image">
+                      <td class="check-cell"><input class="file-check" type="checkbox" aria-label="تحديد الملف"></td>
+                      <td>homework_1003_1751.jpg</td><td>يوسف أحمد</td><td>صورة واجب</td>
+                      <td>8 أيام</td><td>640 كيلو</td>
+                      <td><div class="row-actions"><button type="button" class="is-danger" data-delete-one aria-label="حذف"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-file data-size="6.2" data-age="3" data-type="pdf">
+                      <td class="check-cell"><input class="file-check" type="checkbox" aria-label="تحديد الملف"></td>
+                      <td>ملزمة الجبر — الترم الأول.pdf</td><td>المدرس</td><td>PDF</td>
+                      <td>3 أيام</td><td>6.2 ميجا</td>
+                      <td><div class="row-actions"><button type="button" class="is-danger" data-delete-one aria-label="حذف"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-file data-size="0.34" data-age="72" data-type="image">
+                      <td class="check-cell"><input class="file-check" type="checkbox" aria-label="تحديد الملف"></td>
+                      <td>homework_1004_1688.jpg</td><td>منى حسن</td><td>صورة واجب</td>
+                      <td>72 يوم</td><td>350 كيلو</td>
+                      <td><div class="row-actions"><button type="button" class="is-danger" data-delete-one aria-label="حذف"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-file data-size="0.29" data-age="65" data-type="image">
+                      <td class="check-cell"><input class="file-check" type="checkbox" aria-label="تحديد الملف"></td>
+                      <td>homework_1005_1701.jpg</td><td>عمر خالد</td><td>صورة واجب</td>
+                      <td>65 يوم</td><td>300 كيلو</td>
+                      <td><div class="row-actions"><button type="button" class="is-danger" data-delete-one aria-label="حذف"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-file data-size="4.1" data-age="45" data-type="pdf">
+                      <td class="check-cell"><input class="file-check" type="checkbox" aria-label="تحديد الملف"></td>
+                      <td>مراجعة الهندسة الفراغية.pdf</td><td>المدرس</td><td>PDF</td>
+                      <td>45 يوم</td><td>4.1 ميجا</td>
+                      <td><div class="row-actions"><button type="button" class="is-danger" data-delete-one aria-label="حذف"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                    <tr data-file data-size="0.16" data-age="21" data-type="image">
+                      <td class="check-cell"><input class="file-check" type="checkbox" aria-label="تحديد الملف"></td>
+                      <td>homework_1006_1722.jpg</td><td>نور الدين</td><td>صورة واجب</td>
+                      <td>21 يوم</td><td>160 كيلو</td>
+                      <td><div class="row-actions"><button type="button" class="is-danger" data-delete-one aria-label="حذف"><svg class="icon"><use href="#i-trash"></use></svg></button></div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pager">
+                <button type="button" aria-label="السابق">السابق</button>
+                <button type="button" class="is-active">1</button>
+                <button type="button">2</button>
+                <button type="button">3</button>
+                <button type="button" aria-label="التالي">التالي</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- مودال الحذف -->
+  <div class="modal" id="deleteModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__card">
+      <span class="modal__ico"><svg class="icon"><use href="#i-trash"></use></svg></span>
+      <h3 id="deleteTitle">تأكيد حذف الملفات</h3>
+      <p>الحذف نهائي ومش ممكن الرجوع فيه. الملفات هتتمسح من التخزين ومن قاعدة البيانات مع بعض.</p>
+      <div class="modal__facts">
+        <div><span>عدد الملفات</span><b id="delCount">0</b></div>
+        <div><span>المساحة اللي هتترجع</span><b id="delSize">0 ميجا</b></div>
+        <div><span>العملية</span><b style="color:var(--danger)">حذف نهائي</b></div>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-modal-close style="border-color:var(--line)">إلغاء</button>
+        <button class="btn btn--danger" type="button" id="confirmDelete">احذف نهائي</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast"></div>
+
+  <script>
+    // فتح تبويب المساحة من التنبيه
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-goto-tab]");
+      if (!btn) return;
+      var target = document.querySelector('[data-tab="' + btn.getAttribute("data-goto-tab") + '"]');
+      if (target) {
+        target.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  </script>
+</body>
+</html>
+

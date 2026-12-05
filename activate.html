@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تفعيل كورس بالكود | منصة أ. عمرو وحيد</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header header--solid" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="منصة أ. عمرو وحيد">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a class="nav__link" href="index.html">الرئيسية</a>
+        <a class="nav__link" href="courses.html">الكورسات</a>
+        <a class="nav__link is-active" href="activate.html">تفعيل كورس</a>
+        <a class="nav__link" href="dashboard.html">مستواي</a>
+        <a class="nav__link" href="index.html#contact">تواصل معنا</a>
+      </nav>
+      <div class="site-header__actions">
+        <a class="btn btn--ghost btn--sm" href="login.html">دخول</a>
+        <a class="btn btn--primary btn--sm" href="register.html">حساب جديد</a>
+        <button class="icon-btn burger" type="button" data-drawer-open aria-label="فتح القائمة" aria-controls="drawer">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="crumbs">
+          <a href="index.html">الرئيسية</a>
+          <svg class="icon"><use href="#i-chevron-left"></use></svg>
+          <span>تفعيل كورس</span>
+        </div>
+        <h1>فعّل الكورس بالكود</h1>
+        <p>الكود وصل لك على واتساب بعد تأكيد الدفع. اكتبه هنا وهيتم فتح الكورس على حسابك فوراً.</p>
+        <div class="page-head__bar"></div>
+      </div>
+    </div>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="activate-grid">
+          <!-- كود التفعيل -->
+          <div class="code-card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              <span class="feature__ico" style="width:40px;height:40px;margin:0;border-radius:12px">
+                <svg class="icon" style="width:20px;height:20px"><use href="#i-tag"></use></svg>
+              </span>
+              <div>
+                <h2 style="font-size:18px">اكتب كود التفعيل</h2>
+                <p class="small muted">10 حروف أو أرقام، من غير مسافات.</p>
+              </div>
+            </div>
+
+            <form data-activate style="margin-top:18px" novalidate>
+              <label class="field" style="gap:8px">
+                <span class="small strong">الكود</span>
+                <input class="code-input" id="activationCode" name="code" type="text" inputmode="latin" autocomplete="off" spellcheck="false" maxlength="10" placeholder="XXXXXXXXXX" data-code required aria-describedby="codeHint">
+              </label>
+              <div id="activateError" style="display:none;color:var(--danger);font-size:12.5px;font-weight:700;margin-top:10px;align-items:center;gap:6px">
+                <svg class="icon" style="width:15px;height:15px"><use href="#i-alert"></use></svg>
+                <span></span>
+              </div>
+              <p id="codeHint" class="small muted" style="margin-top:10px">الكود مثال: <bdi style="font-weight:800;letter-spacing:1px">A7K2M9Q4Z1</bdi> — تقدر تجربه في النسخة التجريبية.</p>
+              <button class="btn btn--primary btn--block btn--lg" type="submit" style="margin-top:16px">
+                <svg class="icon"><use href="#i-check-circle"></use></svg>
+                تفعيل الكورس
+              </button>
+            </form>
+
+            <div class="success-box" id="activateSuccess">
+              <span class="tick"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <h3>اتفعّل الكورس بنجاح</h3>
+              <p class="small muted">الكورس بقى متاح على حسابك لمدة 6 شهور.</p>
+              <div class="enrolled-mini">
+                <img src="assets/img/course-algebra.svg" alt="غلاف الكورس">
+                <div>
+                  <b>الجبر والهندسة — الترم الأول</b>
+                  <span>الصف الثالث الإعدادي · 9 دروس</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <a class="btn btn--primary btn--block" href="course.html">ابدأ أول درس</a>
+                <a class="btn btn--soft btn--block" href="dashboard.html">مستواي</a>
+              </div>
+            </div>
+
+            <div class="form-note">
+              <svg class="icon"><use href="#i-shield"></use></svg>
+              <span>كل كود بيتفعّل مرة واحدة فقط. لو ظهرت رسالة إن الكود مستخدم، كلّم الدعم على واتساب وهنراجع عملية الشراء معاك.</span>
+            </div>
+          </div>
+
+          <!-- تعليمات الدفع -->
+          <div class="pay-card">
+            <h2 style="font-size:18px">معندكش كود؟ إزاي تشتري</h2>
+            <p class="small muted" style="margin-top:4px">حوّل قيمة الكورس، وبعدها ابعت صورة التحويل على واتساب.</p>
+
+            <div style="margin-top:16px">
+              <div class="pay-row">
+                <span class="ico ico--red"><svg class="icon"><use href="#i-phone"></use></svg></span>
+                <div class="pay-row__main">
+                  <span>فودافون كاش</span>
+                  <bdi>0101 234 5678</bdi>
+                </div>
+                <button class="copy-btn" type="button" data-copy="01012345678" aria-label="نسخ رقم فودافون كاش">
+                  <svg class="icon"><use href="#i-copy"></use></svg>
+                </button>
+              </div>
+
+              <div class="pay-row">
+                <span class="ico ico--teal"><svg class="icon"><use href="#i-wallet"></use></svg></span>
+                <div class="pay-row__main">
+                  <span>إنستا باي</span>
+                  <bdi>amrwaheed@instapay</bdi>
+                </div>
+                <button class="copy-btn" type="button" data-copy="amrwaheed@instapay" aria-label="نسخ عنوان إنستا باي">
+                  <svg class="icon"><use href="#i-copy"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <a class="btn btn--soft btn--block" href="#" data-soon style="margin-top:6px">
+              <svg class="icon"><use href="#i-whatsapp"></use></svg>
+              ابعت الإيصال على واتساب
+            </a>
+
+            <ul class="steps-mini">
+              <li><span class="n">1</span> اختار الكورس من صفحة الكورسات واعرف سعره.</li>
+              <li><span class="n">2</span> حوّل المبلغ على فودافون كاش أو إنستا باي.</li>
+              <li><span class="n">3</span> ابعت صورة التحويل + اسمك + رقمك + اسم الكورس على واتساب.</li>
+              <li><span class="n">4</span> هيوصلك كود التفعيل، واكتبه في الخانة اللي جنبك.</li>
+            </ul>
+
+            <div class="form-note" style="margin-top:18px">
+              <svg class="icon"><use href="#i-info"></use></svg>
+              <span>الرد بيتم من 10 صباحاً لـ 8 مساءً. لو حوّلت بعد الميعاد، هيتم الرد أول اليوم اللي بعده.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin:44px 0 18px">
+          <h2 style="font-size:clamp(20px,2.6vw,26px)">عايز تشوف الكورسات الأول؟</h2>
+        </div>
+        <div class="course-list">
+          <a class="course-row" href="course.html">
+            <span class="course-row__thumb" style="width:96px;height:72px"><img src="assets/img/course-algebra.svg" alt="غلاف كورس الجبر"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الثالث الإعدادي</span>
+              <h3>الجبر والهندسة — الترم الأول</h3>
+              <span class="course-row__meta"><span><svg class="icon"><use href="#i-video"></use></svg> 9 دروس</span></span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>350.00</bdi> <small>جنيه</small></span>
+            </span>
+          </a>
+          <a class="course-row" href="course.html">
+            <span class="course-row__thumb" style="width:96px;height:72px"><img src="assets/img/course-calculus.svg" alt="غلاف كورس التفاضل"></span>
+            <span class="course-row__main">
+              <span class="course-row__grade">الصف الثالث الثانوي</span>
+              <h3>التفاضل والتكامل — منهج كامل</h3>
+              <span class="course-row__meta"><span><svg class="icon"><use href="#i-video"></use></svg> 36 درس</span></span>
+            </span>
+            <span class="course-row__side">
+              <span class="price"><bdi>500.00</bdi> <small>جنيه</small></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="منصة أ. عمرو وحيد">
+          <span class="brand__mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+            </svg>
+          </span>
+          <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+        </a>
+        <p>منصة تعليمية متخصصة في رياضيات الإعدادي والثانوي. شرح واضح، امتحانات بتصحيح فوري، ومتابعة حقيقية لمستوى الطالب.</p>
+        <div class="socials" aria-label="حسابات التواصل">
+          <a href="#" data-soon aria-label="فيسبوك"><svg class="icon"><use href="#i-facebook"></use></svg></a>
+          <a href="#" data-soon aria-label="إنستجرام"><svg class="icon"><use href="#i-instagram"></use></svg></a>
+          <a href="#" data-soon aria-label="يوتيوب"><svg class="icon"><use href="#i-youtube"></use></svg></a>
+          <a href="#" data-soon aria-label="تليجرام"><svg class="icon"><use href="#i-telegram"></use></svg></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>المنصة</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="courses.html">الكورسات</a></li>
+          <li><a href="activate.html">تفعيل كورس</a></li>
+          <li><a href="dashboard.html">مستواي</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>الصفوف</h4>
+        <ul>
+          <li><a href="courses.html">الثالث الإعدادي</a></li>
+          <li><a href="courses.html">الأول الثانوي</a></li>
+          <li><a href="courses.html">الثاني الثانوي</a></li>
+          <li><a href="courses.html">الثالث الثانوي</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>تواصل معنا</h4>
+        <div class="footer__contact-item">
+          <svg class="icon"><use href="#i-whatsapp"></use></svg>
+          <bdi>+20 100 123 4567</bdi>
+        </div>
+        <div class="footer__contact-item">
+          <svg class="icon"><use href="#i-mail"></use></svg>
+          <span>support@amrwaheed.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <span>© 2025 منصة أ. عمرو وحيد — جميع الحقوق محفوظة</span>
+        <span style="display:flex;gap:16px">
+          <a href="#" data-soon>سياسة الخصوصية</a>
+          <a href="#" data-soon>الشروط والأحكام</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__overlay" data-drawer-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
+      <div class="drawer__head">
+        <a class="brand" href="index.html">
+          <span class="brand__mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+            </svg>
+          </span>
+          <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>منصة الرياضيات</small></span>
+        </a>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="إغلاق القائمة">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <nav class="drawer__nav" aria-label="قائمة الموبايل">
+        <a class="drawer__item" href="index.html">
+          <span class="ico"><svg class="icon"><use href="#i-home"></use></svg></span> الصفحة الرئيسية
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+        <a class="drawer__item" href="courses.html">
+          <span class="ico"><svg class="icon"><use href="#i-book"></use></svg></span> الكورسات
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+        <a class="drawer__item is-active" href="activate.html">
+          <span class="ico"><svg class="icon"><use href="#i-tag"></use></svg></span> تفعيل كورس بالكود
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+        <a class="drawer__item" href="dashboard.html">
+          <span class="ico"><svg class="icon"><use href="#i-chart"></use></svg></span> مستواي
+          <span class="arrow"><svg class="icon"><use href="#i-chevron-left"></use></svg></span>
+        </a>
+      </nav>
+      <div class="drawer__foot">
+        <div class="drawer__copy">© 2025 منصة أ. عمرو وحيد</div>
+      </div>
+    </aside>
+  </div>
+
+  <a class="wa-float" href="#" data-soon aria-label="تواصل على واتساب">
+    <svg class="icon"><use href="#i-whatsapp"></use></svg>
+  </a>
+</body>
+</html>
