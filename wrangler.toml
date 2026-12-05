@@ -9,8 +9,8 @@ database_id = "5b3b95b5-e9a0-422b-ab16-73478bff053f"
 migrations_dir = "d1/migrations"
 
 # Workers KV namespace for homework files (free plan). Put the namespace id here after creating it.
-# [[kv_namespaces]]
-# binding = "FILES"
-# id = "REPLACE_WITH_KV_NAMESPACE_ID"
+[[kv_namespaces]]
+binding = "FILES"
+id = "91d74f9ed7664d9cbd36d60b24e66638"
 
 # Secret (not in this file): SESSION_SECRET (wrangler pages secret put)
