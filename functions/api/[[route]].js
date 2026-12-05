@@ -4,6 +4,7 @@ import { HttpError, json, getUser, fail } from "../_lib/core.js";
 import * as A from "../_lib/auth.js";
 import { RPC } from "../_lib/rpc.js";
 import { tSelect, tInsert, tUpdate, tDelete, tUpsert } from "../_lib/policies.js";
+import { adminUsers, adminSetRole, adminSetActive } from "../_lib/admin.js";
 import { uploadHomework, downloadFile } from "../_lib/files.js";
 
 const jparse = (s, d) => { if (s == null || s === "") return d; try { return JSON.parse(s); } catch { fail(400, "طلب غير صحيح"); } };
@@ -38,6 +39,12 @@ export async function onRequest({ request, env, params }) {
       fail(404, "غير موجود");
     }
     const u = await getUser(env, request);
+    if (a === "admin") {
+      if (b2 === "users" && m === "GET") return await adminUsers(env, u, url.searchParams.get("q") || "");
+      if (b2 === "set-role" && m === "POST") return await adminSetRole(env, u, await body(request));
+      if (b2 === "set-active" && m === "POST") return await adminSetActive(env, u, await body(request));
+      fail(404, "غير موجود");
+    }
     if (a === "rpc" && m === "POST") {
       if (!Object.prototype.hasOwnProperty.call(RPC, b2)) fail(404, "غير موجود");
       return json({ data: await RPC[b2](env, u, await body(request)) });

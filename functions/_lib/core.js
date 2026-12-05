@@ -107,6 +107,19 @@ export function sessionIdFromRequest(request) {
   return id && sig ? { id, sig } : null;
 }
 
+// Admins come only from the ADMIN_PHONES secret (comma-separated 01xxxxxxxxx or +20 1xxxxxxxxx numbers).
+export function normPhone(v) {
+  let d = String(v || "").replace(/[^\d]/g, "");
+  if (d.startsWith("0020")) d = d.slice(4); else if (d.startsWith("20") && d.length === 12) d = d.slice(2);
+  if (d.length === 10 && d.startsWith("1")) d = "0" + d;
+  return d;
+}
+export function isAdminPhone(env, phone) {
+  const p = normPhone(phone);
+  return !!p && String(env.ADMIN_PHONES || "").split(",").map(normPhone).filter(Boolean).includes(p);
+}
+export const withAdmin = (env, p) => (p ? { ...p, is_admin: isAdminPhone(env, p.phone) } : p);
+
 // Returns { id, role, full_name, phone, parent_phone, grade, created_at } or null.
 export async function getUser(env, request) {
   const t = sessionIdFromRequest(request);
@@ -114,9 +127,9 @@ export async function getUser(env, request) {
   const good = await sign(env, t.id);
   if (!timingSafeEqual(good, t.sig)) return null;
   const row = await env.DB.prepare(
-    "SELECT p.id, p.role, p.full_name, p.phone, p.parent_phone, p.grade, p.created_at FROM sessions s JOIN profiles p ON p.id = s.user_id WHERE s.id = ? AND s.expires_at > ?"
+    "SELECT p.id, p.role, p.full_name, p.phone, p.parent_phone, p.grade, p.created_at FROM sessions s JOIN profiles p ON p.id = s.user_id WHERE s.id = ? AND s.expires_at > ? AND p.active = 1"
   ).bind(t.id, nowIso()).first();
-  return row || null;
+  return row ? withAdmin(env, row) : null;
 }
 
 export function clientIp(request) {

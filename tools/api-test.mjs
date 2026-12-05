@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 const sqlite = new DatabaseSync(":memory:");
 sqlite.exec("PRAGMA foreign_keys=ON");
-sqlite.exec(fs.readFileSync(new URL("../d1/migrations/0001_init.sql", import.meta.url),"utf8"));
+for (const m of ["0001_init.sql","0002_admin.sql"]) sqlite.exec(fs.readFileSync(new URL("../d1/migrations/"+m, import.meta.url),"utf8"));
 const wrap=(sql,args=[])=>({
   bind:(...a)=>wrap(sql,a),
   first:async()=>sqlite.prepare(sql).get(...args)||null,
@@ -12,7 +12,7 @@ const wrap=(sql,args=[])=>({
   _run:()=>{const r=sqlite.prepare(sql).run(...args);return {meta:{changes:Number(r.changes)}}},
 });
 const files=new Map();
-const env={SESSION_SECRET:"x".repeat(40),
+const env={SESSION_SECRET:"x".repeat(40),ADMIN_PHONES:"+20 107 000 0009, 01000000008",
  DB:{prepare:(s)=>wrap(s),batch:async(st)=>{sqlite.exec("BEGIN");try{const o=st.map(s=>s._run());sqlite.exec("COMMIT");return o}catch(e){sqlite.exec("ROLLBACK");throw e}}},
  FILES:{put:async(k,b,o)=>{if(env.failKV)throw new Error("kv down");files.set(k,{b,o})},getWithMetadata:async(k)=>files.has(k)?{value:files.get(k).b,metadata:files.get(k).o.metadata}:{value:null,metadata:null}}}; // KV emulation
 const {onRequest}=await import("../functions/api/[[route]].js");
@@ -134,4 +134,42 @@ r=await req(S2,"POST","t/lessons",{rows:{course_id:cid,title:"z"}});ok("t2 canno
 r=await req(S2,"POST","rpc/teacher_dashboard",{});ok("t2 dash empty",r.j.data.courses.length===0&&r.j.data.codes.length===0,r);
 r=await req(S2,"GET","t/credentials");ok("credentials closed",r.s===404);
 r=await req(S2,"GET","t/profiles?eq="+encodeURIComponent('{"pw_hash":"x"}'));ok("bad filter col",r.s===400,r);
+// ---- admin ----
+const AD=new Jar(),AD2=new Jar();
+r=await req(AD,"POST","auth/register",{phone:"01070000009",password:"password1",fullName:"Admin One"});ok("admin reg flagged",r.j.profile.is_admin===true&&r.j.profile.role==="student",r);
+r=await req(AD2,"POST","auth/register",{phone:"01000000008",password:"password1",fullName:"Admin Two"});ok("admin2 flagged (normalized)",r.j.profile.is_admin===true,r);
+r=await req(S,"POST","auth/login",{phone:"01000000002",password:"newpass123"});const SS=new Jar();r=await req(SS,"POST","auth/login",{phone:"01000000002",password:"newpass123"});
+ok("student not admin",r.j.profile.is_admin===false,r);
+r=await req(SS,"GET","admin/users");ok("student 403 users",r.s===403,r);
+r=await req(SS,"POST","admin/set-role",{id:sid,role:"teacher"});ok("student cannot self promote",r.s===403,r);
+r=await req(T,"GET","admin/users");ok("teacher 403 users",r.s===403,r);
+r=await req(new Jar(),"GET","admin/users");ok("anon 401 users",r.s===401,r);
+r=await req(AD,"GET","admin/users");ok("admin lists",r.s===200&&r.j.users.length>=5&&!JSON.stringify(r.j).includes("pw_hash"),r);
+r=await req(AD,"GET","admin/users?q=0100000000");ok("search phone",r.j.users.length>=3,r);
+r=await req(AD,"GET","admin/users?q=Student%20One");ok("search name",r.j.users.length===1&&r.j.users[0].id===sid,r);
+r=await req(AD,"GET","admin/users?q=%25");ok("wildcard escaped",r.j.users.length===0,r);
+r=await req(AD,"POST","admin/set-role",{id:sid,role:"teacher"});ok("promote",r.s===200&&r.j.user.role==="teacher",r);
+r=await req(SS,"POST","rpc/teacher_dashboard",{});ok("promoted works as teacher",r.s===200,r);
+r=await req(AD,"POST","admin/set-role",{id:sid,role:"student"});ok("demote",r.s===200,r);
+r=await req(SS,"POST","rpc/teacher_dashboard",{});ok("demoted loses teacher",r.s===403,r);
+r=await req(AD,"POST","admin/set-role",{id:sid,role:"admin"});ok("cannot set admin role",r.s===400,r);
+const adminId=(await req(AD,"GET","auth/me")).j.profile.id;
+r=await req(AD,"POST","admin/set-role",{id:adminId,role:"teacher"});ok("no self demote",r.s===400,r);
+r=await req(AD,"POST","admin/set-active",{id:adminId,active:false});ok("no self deactivate",r.s===400,r);
+const ad2Id=(await req(AD2,"GET","auth/me")).j.profile.id;
+r=await req(AD,"POST","admin/set-active",{id:ad2Id,active:false});ok("cannot touch other admin",r.s===403,r);
+r=await req(AD,"POST","admin/set-active",{id:sid,active:false});ok("deactivate",r.s===200,r);
+r=await req(SS,"GET","auth/me");ok("deactivated session dead",r.j.profile===null,r);
+r=await req(new Jar(),"POST","auth/login",{phone:"01000000002",password:"newpass123"});ok("deactivated login blocked",r.s===403,r);
+r=await req(AD,"POST","admin/set-active",{id:sid,active:true});ok("reactivate",r.s===200,r);
+r=await req(new Jar(),"POST","auth/login",{phone:"01000000002",password:"newpass123"});ok("reactivated login",r.s===200,r);
+r=await req(AD,"POST","admin/set-role",{id:"nope",role:"teacher"});ok("unknown user 404",r.s===404,r);
+r=await req(AD,"POST","admin/set-active",{id:sid,active:"no"});ok("bad active 400",r.s===400,r);
+r=await req(AD,"POST","admin/set-role",{id:sid,role:"teacher"},{headers:{origin:"https://evil.test"}});ok("admin csrf",r.s===403,r);
+r=await req(AD,"POST","t/profiles",{rows:{role:"teacher"}});ok("no profile insert via table api",r.s===403,r);
+r=await req(AD,"PATCH","t/profiles",{eq:{id:sid},patch:{role:"teacher"}});ok("admin cannot role-patch via table",r.s===403,r);
+// seeded teacher path still works
+r=await req(T,"POST","rpc/teacher_dashboard",{});ok("seeded teacher still ok",r.s===200,r);
+for(let i=0;i<60;i++) await req(AD,"POST","admin/set-role",{id:sid,role:"student"});
+r=await req(AD,"POST","admin/set-role",{id:sid,role:"student"});ok("admin rate limit",r.s===429,r);
 console.log("pass",pass,"fail",bad);

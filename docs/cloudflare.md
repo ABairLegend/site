@@ -65,3 +65,12 @@ On `*.github.io`, or when `/api` does not answer, the site runs in demo mode (lo
 
 ## Current deployment
 Pages project `abairlegend-site` (direct upload, https://abairlegend-site.pages.dev), D1 `abairlegend`, SESSION_SECRET set. Homework files use the KV binding `FILES` (max 20 MiB per file). Until it is bound, upload/download return 503. Redeploy: `wrangler pages deploy . --project-name abairlegend-site --branch main` from a copy without .git.
+
+## Admin panel
+`/admin.html` (admin only). Admin is not a database role: an account is an admin when its phone is listed in the `ADMIN_PHONES` secret (comma-separated, `01xxxxxxxxx` or `+20 1xxxxxxxxx`). The person registers normally, then the panel works for them. Set or change it:
+
+```bash
+echo "+201070835168" | wrangler pages secret put ADMIN_PHONES --project-name abairlegend-site
+```
+
+Admins can list/search users, promote to teacher, demote to student, and deactivate/reactivate (deactivation ends their sessions and blocks login). They cannot change themselves or another admin, so admins can only be added or removed by editing the secret (the last admin cannot be removed through the API). Migration `0002_admin.sql` adds `profiles.active`: `wrangler d1 migrations apply abairlegend --remote`. The `UPDATE profiles SET role='teacher'` bootstrap still works too.

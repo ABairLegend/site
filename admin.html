@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-guard="admin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة الأدمن | منصة أ. عمرو وحيد</title>
+  <meta name="description" content="إدارة المستخدمين والصلاحيات.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://abairlegend.github.io/site/admin.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="منصة أ. عمرو وحيد">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="لوحة الأدمن | منصة أ. عمرو وحيد">
+  <meta property="og:description" content="إدارة المستخدمين والصلاحيات.">
+  <meta property="og:url" content="https://abairlegend.github.io/site/admin.html">
+  <meta property="og:image" content="https://abairlegend.github.io/site/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="لوحة الأدمن | منصة أ. عمرو وحيد">
+  <meta name="twitter:description" content="إدارة المستخدمين والصلاحيات.">
+  <meta name="twitter:image" content="https://abairlegend.github.io/site/assets/img/og-cover.png">
+  <meta name="theme-color" content="#0c1728">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header header--solid" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="منصة أ. عمرو وحيد">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>لوحة الأدمن</small></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a class="nav__link is-active" href="admin.html">لوحة الأدمن</a>
+        <a class="nav__link" href="courses.html">الكورسات</a>
+        <a class="nav__link" href="dashboard.html">حساب الطالب</a>
+        <a class="nav__link" href="index.html">الموقع</a>
+      </nav>
+      <div class="site-header__actions">
+        <span class="chip chip--success" style="height:34px">أدمن</span>
+        <a class="btn btn--ghost btn--sm" href="login.html" data-logout>
+          <svg class="icon"><use href="#i-logout"></use></svg>
+          خروج
+        </a>
+        <button class="icon-btn burger" type="button" data-drawer-open aria-label="فتح القائمة" aria-controls="drawer">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="dash-head">
+      <div class="wrap dash-head__row">
+        <div>
+          <span class="chip chip--dark">مساحة الإدارة</span>
+          <h1>لوحة الأدمن</h1>
+          <p>كل المستخدمين المسجلين: ترقية لمدرس، رجوع لطالب، أو إيقاف الحساب.</p>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="section section--tight" style="padding-top:24px">
+        <div class="panel">
+          <div class="panel__head">
+            <h2>المستخدمون <span class="muted" id="usersCount"></span></h2>
+            <input class="input" id="userSearch" type="search" placeholder="ابحث بالاسم أو رقم الموبايل" style="max-width:280px" autocomplete="off">
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>الاسم</th><th>الموبايل</th><th>الدور</th><th>تاريخ التسجيل</th><th>الحالة</th><th></th></tr></thead>
+              <tbody id="usersBody"><tr><td colspan="6" class="muted" style="text-align:center;padding:22px">جاري التحميل…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast"></div>
+</body>
+</html>

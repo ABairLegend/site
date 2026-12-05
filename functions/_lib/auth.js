@@ -1,4 +1,4 @@
-import { fail, json, uuid, hashPassword, verifyPassword, dummyVerify, createSession, clearCookie, sessionIdFromRequest, clientIp, rateCheck, rateHit, rateClear, str, reqStr, PHONE_RE } from "./core.js";
+import { withAdmin, fail, json, uuid, hashPassword, verifyPassword, dummyVerify, createSession, clearCookie, sessionIdFromRequest, clientIp, rateCheck, rateHit, rateClear, str, reqStr, PHONE_RE } from "./core.js";
 import { requireUser, requireTeacher } from "./authz.js";
 
 const PUBLIC = "id, role, full_name, phone, parent_phone, grade, created_at";
@@ -25,7 +25,7 @@ export async function register(env, request, b) {
   } catch (e) { fail(409, "الرقم ده مسجل قبل كده. سجل دخولك."); }
   const cookie = await createSession(env, request, id);
   const profile = await env.DB.prepare(`SELECT ${PUBLIC} FROM profiles WHERE id = ?`).bind(id).first();
-  return json({ profile }, 200, { "set-cookie": cookie });
+  return json({ profile: withAdmin(env, profile) }, 200, { "set-cookie": cookie });
 }
 
 export async function login(env, request, b) {
@@ -33,14 +33,15 @@ export async function login(env, request, b) {
   const pw = typeof b.password === "string" ? b.password.slice(0, 200) : "";
   await rateCheck(env, "login-ip:" + ip, 30, 900);
   await rateCheck(env, "login-phone:" + phone, 8, 900);
-  const row = await env.DB.prepare("SELECT p.id, c.pw_hash, c.salt, c.iterations FROM profiles p JOIN credentials c ON c.user_id = p.id WHERE p.phone = ?").bind(phone).first();
+  const row = await env.DB.prepare("SELECT p.id, p.active, c.pw_hash, c.salt, c.iterations FROM profiles p JOIN credentials c ON c.user_id = p.id WHERE p.phone = ?").bind(phone).first();
   let ok = false;
   if (row) ok = await verifyPassword(pw, row); else await dummyVerify(pw);
   if (!ok) { await rateHit(env, "login-ip:" + ip, 900); await rateHit(env, "login-phone:" + phone, 900); fail(401, "رقم الموبايل أو كلمة المرور غلط."); }
+  if (!row.active) fail(403, "الحساب ده موقوف. تواصل مع الدعم.");
   await rateClear(env, "login-phone:" + phone);
   const cookie = await createSession(env, request, row.id);
   const profile = await env.DB.prepare(`SELECT ${PUBLIC} FROM profiles WHERE id = ?`).bind(row.id).first();
-  return json({ profile }, 200, { "set-cookie": cookie });
+  return json({ profile: withAdmin(env, profile) }, 200, { "set-cookie": cookie });
 }
 
 export async function logout(env, request) {

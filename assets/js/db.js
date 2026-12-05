@@ -404,6 +404,7 @@
     return auth.me().then(function (p) {
       if (!p) { location.replace("login.html?next=" + next); return false; }
       if (guard === "teacher" && p.role !== "teacher") { location.replace("dashboard.html"); return false; }
+      if (guard === "admin" && !p.is_admin) { location.replace("dashboard.html"); return false; }
       return true;
     }).catch(function () { location.replace("login.html?next=" + next); return false; });
   }
@@ -418,6 +419,25 @@
   }
 
   var api = {
+    // لوحة الأدمن: الصلاحية بتتأكد في السيرفر (ADMIN_PHONES). في التجريبي بتشتغل على البيانات المحلية.
+    admin: {
+      users: function (q) {
+        q = (q || "").trim();
+        if (LIVE) return call("GET", "admin/users" + (q ? "?q=" + encodeURIComponent(q) : "")).then(function (j) { return j.users || []; });
+        return driver.select("profiles").then(function (rows) {
+          return rows.filter(function (r) { return !q || (r.phone || "").indexOf(q) >= 0 || (r.full_name || "").indexOf(q) >= 0; })
+            .map(function (r) { return { id: r.id, role: r.role, full_name: r.full_name, phone: r.phone, created_at: r.created_at, active: r.active === 0 ? 0 : 1, is_admin: false }; });
+        });
+      },
+      setRole: function (id, role) {
+        if (LIVE) return call("POST", "admin/set-role", { id: id, role: role }).then(function (j) { return j.user; });
+        return driver.update("profiles", { id: id }, { role: role }).then(function (r) { return r[0]; });
+      },
+      setActive: function (id, active) {
+        if (LIVE) return call("POST", "admin/set-active", { id: id, active: !!active }).then(function (j) { return j.user; });
+        return driver.update("profiles", { id: id }, { active: active ? 1 : 0 }).then(function (r) { return r[0]; });
+      }
+    },
     courses: {
       list: function (o) {
         return driver.select("courses", { order: ["created_at", true] }).then(function (rows) {
