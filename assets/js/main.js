@@ -25,6 +25,8 @@
     tiktok: "",          // TODO
     vodafone: "",        // TODO: رقم فودافون كاش الحقيقي (يظهر في صفحة التفعيل)
     instapay: "",        // TODO: عنوان إنستا باي الحقيقي
+    email: "",           // بيتظبط من لوحة الأدمن (admin-settings.html)
+    note: "",
     appstore: "",        // TODO: لما التطبيق يتنشر
     playstore: ""        // TODO: لما التطبيق يتنشر
   };
@@ -197,32 +199,77 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- روابط التواصل (من SITE_CONFIG) ---------- */
-  function initContacts() {
+  /* ---------- روابط التواصل والإعدادات (من الأدمن عن طريق /api/settings) ---------- */
+  function waUrl(val, text) {
+    var digits = String(val || "").replace(/\D/g, "");
+    return digits ? "https://wa.me/" + digits + (text ? "?text=" + encodeURIComponent(text) : "") : "";
+  }
+  function fmtPhone(v) { return /^01\d{9}$/.test(v) ? v.slice(0, 4) + " " + v.slice(4, 7) + " " + v.slice(7) : v; }
+  function applyContacts() {
     $$("[data-contact]").forEach(function (el) {
       var key = el.getAttribute("data-contact");
-      var val = (SITE_CONFIG[key] || "").trim();
-      if (key === "whatsapp" && val) {
-        var digits = val.replace(/\D/g, "");
-        var text = el.getAttribute("data-wa-text") || SITE_CONFIG.whatsappText || "";
-        val = "https://wa.me/" + digits + (text ? "?text=" + encodeURIComponent(text) : "");
-      }
-      if (/^https?:\/\//.test(val)) {
-        el.setAttribute("href", val);
-        el.setAttribute("target", "_blank");
-        el.setAttribute("rel", "noopener");
-        return;
-      }
-      // مفيش رابط متسجّل للعنصر ده: نخفيه بدل زر ميعملش حاجة
-      el.setAttribute("data-contact-pending", "");
-      el.hidden = true;
-      el.style.display = "none";
-      var par = el.parentElement;
-      for (var i = 0; i < 2 && par && par.tagName !== "BODY" && par.tagName !== "MAIN"; i++) {
-        var kids = Array.prototype.slice.call(par.children);
-        if (kids.length && kids.every(function (k) { return k.hidden; })) { par.hidden = true; par.style.display = "none"; par = par.parentElement; } else break;
+      var val = String(SITE_CONFIG[key] || "").trim();
+      var href = "";
+      if (key === "whatsapp") href = waUrl(val, el.getAttribute("data-wa-text") || SITE_CONFIG.whatsappText || "");
+      else if (key === "email") href = /^[^\s@]+@[^\s@]+$/.test(val) ? "mailto:" + val : "";
+      else if (/^https:\/\//.test(val)) href = val;
+      if (href) {
+        el.setAttribute("href", href);
+        if (key !== "email") { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); }
+        if (el.hasAttribute("data-show-value")) el.textContent = val;
+        el.removeAttribute("data-contact-pending");
+        el.hidden = false; el.style.display = "";
+      } else {
+        el.setAttribute("data-contact-pending", "");
+        el.hidden = true; el.style.display = "none";
       }
     });
+    // نصوص وقيم (فودافون كاش، إنستا باي، الملاحظة)
+    $$("[data-setting]").forEach(function (el) {
+      var v = String(SITE_CONFIG[el.getAttribute("data-setting")] || "").trim();
+      el.textContent = fmtPhone(v);
+    });
+    $$("[data-setting-copy]").forEach(function (el) { el.setAttribute("data-copy", String(SITE_CONFIG[el.getAttribute("data-setting-copy")] || "")); });
+    $$("[data-setting-row]").forEach(function (el) {
+      var has = !!String(SITE_CONFIG[el.getAttribute("data-setting-row")] || "").trim();
+      el.hidden = !has; el.style.display = has ? "" : "none";
+    });
+    $$("[data-setting-card]").forEach(function (el) {
+      var has = !!(String(SITE_CONFIG.vodafone || "").trim() || String(SITE_CONFIG.instapay || "").trim());
+      el.hidden = !has; el.style.display = has ? "" : "none";
+    });
+    $$("[data-contact-note]").forEach(function (el) {
+      var v = String(SITE_CONFIG.note || "").trim();
+      el.textContent = v; el.hidden = !v; el.style.display = v ? "" : "none";
+    });
+    // الحاويات اللي كل أولادها مخفية بتتخفي
+    $$("[data-contact]").forEach(function (el) {
+      var par = el.parentElement;
+      for (var i = 0; i < 2 && par && par.tagName !== "BODY" && par.tagName !== "MAIN"; i++) {
+        if (par.hasAttribute("data-setting-card")) break;
+        var kids = Array.prototype.slice.call(par.children);
+        var allHidden = kids.length && kids.every(function (k) { return k.hidden; });
+        if (allHidden && !par.hasAttribute("data-keep")) { par.hidden = true; par.style.display = "none"; par.setAttribute("data-auto-hidden", ""); }
+        else if (par.hasAttribute("data-auto-hidden")) { par.hidden = false; par.style.display = ""; par.removeAttribute("data-auto-hidden"); }
+        par = par.parentElement;
+      }
+    });
+  }
+  var SETTING_KEYS = ["vodafone", "instapay", "whatsapp", "email", "facebook", "instagram", "youtube", "telegram", "tiktok", "note"];
+  function loadSettings() {
+    return fetch("api/settings", { credentials: "same-origin" }).then(function (r) {
+      var ct = r.headers.get("content-type") || "";
+      if (!r.ok || ct.indexOf("json") < 0) return {};
+      return r.json();
+    }).then(function (j) {
+      var st = (j && j.settings) || {};
+      SETTING_KEYS.forEach(function (k) { SITE_CONFIG[k] = typeof st[k] === "string" ? st[k] : ""; });
+      SITE_CONFIG.loaded = true;
+    }).catch(function () { });
+  }
+  function initContacts() {
+    applyContacts();
+    return loadSettings().then(function () { applyContacts(); });
   }
 
   /* ---------- كلمة المرور ---------- */
@@ -790,9 +837,7 @@
 
   function contactUrl(key, text) {
     var val = (SITE_CONFIG[key] || "").trim();
-    if (key === "whatsapp" && val) {
-      return "https://wa.me/" + val.replace(/\D/g, "") + (text ? "?text=" + encodeURIComponent(text) : "");
-    }
+    if (key === "whatsapp" && val) return waUrl(val, text);
     return /^https?:\/\//.test(val) ? val : "";
   }
   window.UI = { toast: toast, copyText: copyText, contactUrl: contactUrl, cfg: SITE_CONFIG };
@@ -803,7 +848,7 @@
     initHeader();
     initDrawer();
     initReveal();
-    initContacts();
+    window.UI.ready = initContacts();
     initPasswords();
     initPhones();
     initCodeInput();

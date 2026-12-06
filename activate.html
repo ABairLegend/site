@@ -128,29 +128,29 @@
           </div>
 
           <!-- تعليمات الدفع -->
-          <div class="pay-card">
+          <div class="pay-card" data-setting-card>
             <h2 style="font-size:18px">معندكش كود؟ إزاي تشتري</h2>
             <p class="small muted" style="margin-top:4px">حوّل قيمة الكورس، وبعدها ابعت صورة التحويل على واتساب.</p>
 
             <div style="margin-top:16px">
-              <div class="pay-row">
+              <div class="pay-row" data-setting-row="vodafone">
                 <span class="ico ico--red"><svg class="icon"><use href="#i-phone"></use></svg></span>
                 <div class="pay-row__main">
                   <span>فودافون كاش</span>
-                  <bdi>0101 234 5678</bdi>
+                  <bdi data-setting="vodafone"></bdi>
                 </div>
-                <button class="copy-btn" type="button" data-copy="01012345678" aria-label="نسخ رقم فودافون كاش">
+                <button class="copy-btn" type="button" data-setting-copy="vodafone" data-copy="" aria-label="نسخ رقم فودافون كاش">
                   <svg class="icon"><use href="#i-copy"></use></svg>
                 </button>
               </div>
 
-              <div class="pay-row">
+              <div class="pay-row" data-setting-row="instapay">
                 <span class="ico ico--teal"><svg class="icon"><use href="#i-wallet"></use></svg></span>
                 <div class="pay-row__main">
                   <span>إنستا باي</span>
-                  <bdi>amrwaheed@instapay</bdi>
+                  <bdi data-setting="instapay"></bdi>
                 </div>
-                <button class="copy-btn" type="button" data-copy="amrwaheed@instapay" aria-label="نسخ عنوان إنستا باي">
+                <button class="copy-btn" type="button" data-setting-copy="instapay" data-copy="" aria-label="نسخ عنوان إنستا باي">
                   <svg class="icon"><use href="#i-copy"></use></svg>
                 </button>
               </div>
@@ -224,6 +224,8 @@
           <a href="#" data-contact="youtube" aria-label="يوتيوب"><svg class="icon"><use href="#i-youtube"></use></svg></a>
           <a href="#" data-contact="telegram" aria-label="تليجرام"><svg class="icon"><use href="#i-telegram"></use></svg></a>
         </div>
+        <a class="footer__mail small" href="#" data-contact="email" data-show-value style="display:block;margin-top:10px" hidden></a>
+        <p class="small" data-contact-note style="margin-top:6px"></p>
       </div>
       <div class="footer__col">
         <h4>المنصة</h4>

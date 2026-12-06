@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-guard="admin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إعدادات الموقع | منصة أ. عمرو وحيد</title>
+  <meta name="description" content="بيانات التواصل والدفع اللي بتظهر على الموقع.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://abairlegend.github.io/site/admin-settings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="منصة أ. عمرو وحيد">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="إعدادات الموقع | منصة أ. عمرو وحيد">
+  <meta property="og:description" content="بيانات التواصل والدفع اللي بتظهر على الموقع.">
+  <meta property="og:url" content="https://abairlegend.github.io/site/admin-settings.html">
+  <meta property="og:image" content="https://abairlegend.github.io/site/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="إعدادات الموقع | منصة أ. عمرو وحيد">
+  <meta name="twitter:description" content="بيانات التواصل والدفع اللي بتظهر على الموقع.">
+  <meta name="twitter:image" content="https://abairlegend.github.io/site/assets/img/og-cover.png">
+  <meta name="theme-color" content="#0c1728">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/admin-settings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header header--solid" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="منصة أ. عمرو وحيد">
+        <span class="brand__mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19V5M5 19h14"/><path d="M8 16c2.1-6.6 4-10 6-10s3.6 3.4 5.5 10"/>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>أ. عمرو وحيد</strong><small>لوحة الأدمن</small></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a class="nav__link" href="admin.html">المستخدمون</a>
+        <a class="nav__link is-active" href="admin-settings.html">إعدادات الموقع</a>
+        <a class="nav__link" href="courses.html">الكورسات</a>
+        <a class="nav__link" href="dashboard.html">حساب الطالب</a>
+        <a class="nav__link" href="index.html">الموقع</a>
+      </nav>
+      <div class="site-header__actions">
+        <span class="chip chip--success" style="height:34px">أدمن</span>
+        <a class="btn btn--ghost btn--sm" href="login.html" data-logout>
+          <svg class="icon"><use href="#i-logout"></use></svg>
+          خروج
+        </a>
+        <button class="icon-btn burger" type="button" data-drawer-open aria-label="فتح القائمة" aria-controls="drawer">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="dash-head">
+      <div class="wrap dash-head__row">
+        <div>
+          <span class="chip chip--dark">مساحة الإدارة</span>
+          <h1>إعدادات الموقع</h1>
+          <p>اكتب بيانات التواصل والدفع هنا وهتظهر على الموقع علطول. أي خانة فاضية بتتخفي من الموقع.</p>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="section section--tight" style="padding-top:24px">
+        <form class="panel" id="settingsForm" novalidate>
+          <div class="panel__head"><h2>بيانات الموقع</h2></div>
+          <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+            <div class="field">
+              <label for="s_vodafone">رقم فودافون كاش</label>
+              <input class="input" id="s_vodafone" name="vodafone" type="text" dir="ltr" placeholder="01012345678" autocomplete="off" maxlength="300" inputmode="tel">
+              <small class="muted">بيظهر في صفحة التفعيل مع زر نسخ.</small>
+              <small class="field-error" id="e_vodafone" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_instapay">عنوان إنستا باي</label>
+              <input class="input" id="s_instapay" name="instapay" type="text" dir="ltr" placeholder="name@instapay" autocomplete="off" maxlength="300">
+              <small class="muted">بيظهر في صفحة التفعيل. ممكن كمان رقم موبايل.</small>
+              <small class="field-error" id="e_instapay" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_whatsapp">رقم واتساب</label>
+              <input class="input" id="s_whatsapp" name="whatsapp" type="text" dir="ltr" placeholder="01012345678" autocomplete="off" maxlength="300" inputmode="tel">
+              <small class="muted">بيفتح محادثة واتساب. ممكن بصيغة دولية +20.</small>
+              <small class="field-error" id="e_whatsapp" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_email">الإيميل للتواصل</label>
+              <input class="input" id="s_email" name="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="off" maxlength="300">
+              <small class="muted">بيظهر أسفل كل صفحة.</small>
+              <small class="field-error" id="e_email" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_facebook">رابط فيسبوك</label>
+              <input class="input" id="s_facebook" name="facebook" type="text" dir="ltr" placeholder="facebook.com/..." autocomplete="off" maxlength="300">
+              
+              <small class="field-error" id="e_facebook" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_instagram">رابط إنستجرام</label>
+              <input class="input" id="s_instagram" name="instagram" type="text" dir="ltr" placeholder="instagram.com/..." autocomplete="off" maxlength="300">
+              
+              <small class="field-error" id="e_instagram" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_youtube">رابط يوتيوب</label>
+              <input class="input" id="s_youtube" name="youtube" type="text" dir="ltr" placeholder="youtube.com/@..." autocomplete="off" maxlength="300">
+              
+              <small class="field-error" id="e_youtube" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_telegram">رابط تليجرام</label>
+              <input class="input" id="s_telegram" name="telegram" type="text" dir="ltr" placeholder="t.me/..." autocomplete="off" maxlength="300">
+              
+              <small class="field-error" id="e_telegram" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_tiktok">رابط تيك توك</label>
+              <input class="input" id="s_tiktok" name="tiktok" type="text" dir="ltr" placeholder="tiktok.com/@..." autocomplete="off" maxlength="300">
+              
+              <small class="field-error" id="e_tiktok" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+            <div class="field">
+              <label for="s_note">سطر حر (ملاحظة تظهر أسفل الصفحات)</label>
+              <input class="input" id="s_note" name="note" type="text" dir="rtl" placeholder="مثال: مواعيد الرد من 10 صباحًا لـ 10 مساءً" autocomplete="off" maxlength="200">
+              <small class="muted">اختياري. 200 حرف كحد أقصى.</small>
+              <small class="field-error" id="e_note" role="alert" style="color:var(--danger);display:none"></small>
+            </div>
+          </div>
+          <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn--primary" type="submit" id="saveSettings">حفظ الإعدادات</button>
+            <span class="small muted" id="settingsStatus" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast"></div>
+</body>
+</html>

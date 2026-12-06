@@ -907,10 +907,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     if (DB.live) {
       $$("[data-demo-note]").forEach(function (n) { n.remove(); });
-      var cfg = UI.cfg || {};
       var hint = $("#codeHint"); if (hint) hint.remove();
-      // أرقام الدفع التجريبية متظهرش للطلاب الحقيقيين لحد ما تتحط الأرقام الحقيقية
-      if (!cfg.vodafone && !cfg.instapay) $$(".pay-card").forEach(function (n) { n.remove(); });
     }
     initAuthForms();
     initLogout();

@@ -5,6 +5,7 @@ import * as A from "../_lib/auth.js";
 import { RPC } from "../_lib/rpc.js";
 import { tSelect, tInsert, tUpdate, tDelete, tUpsert } from "../_lib/policies.js";
 import { adminUsers, adminSetRole, adminSetActive } from "../_lib/admin.js";
+import { publicSettings, adminSaveSettings } from "../_lib/settings.js";
 import { uploadHomework, downloadFile } from "../_lib/files.js";
 
 const jparse = (s, d) => { if (s == null || s === "") return d; try { return JSON.parse(s); } catch { fail(400, "طلب غير صحيح"); } };
@@ -28,6 +29,7 @@ export async function onRequest({ request, env, params }) {
     const [a, b2] = route;
 
     if (a === "health") return json({ ok: true });
+    if (a === "settings" && m === "GET") return await publicSettings(env);
     if (a === "auth") {
       if (b2 === "register" && m === "POST") return await A.register(env, request, await body(request));
       if (b2 === "login" && m === "POST") return await A.login(env, request, await body(request));
@@ -41,6 +43,7 @@ export async function onRequest({ request, env, params }) {
     const u = await getUser(env, request);
     if (a === "admin") {
       if (b2 === "users" && m === "GET") return await adminUsers(env, u, url.searchParams.get("q") || "");
+      if (b2 === "settings" && m === "POST") return await adminSaveSettings(env, u, await body(request));
       if (b2 === "set-role" && m === "POST") return await adminSetRole(env, u, await body(request));
       if (b2 === "set-active" && m === "POST") return await adminSetActive(env, u, await body(request));
       fail(404, "غير موجود");

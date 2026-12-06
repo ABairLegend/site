@@ -421,6 +421,14 @@
   var api = {
     // لوحة الأدمن: الصلاحية بتتأكد في السيرفر (ADMIN_PHONES). في التجريبي بتشتغل على البيانات المحلية.
     admin: {
+      settings: function () {
+        if (!LIVE) return Promise.resolve({});
+        return call("GET", "settings").then(function (j) { return j.settings || {}; });
+      },
+      saveSettings: function (values) {
+        if (!LIVE) return Promise.reject(fail("الإعدادات بتتحفظ على الموقع الحقيقي بس، مش في النسخة التجريبية."));
+        return call("POST", "admin/settings", { values: values }).then(function (j) { return j.settings || {}; });
+      },
       users: function (q) {
         q = (q || "").trim();
         if (LIVE) return call("GET", "admin/users" + (q ? "?q=" + encodeURIComponent(q) : "")).then(function (j) { return j.users || []; });

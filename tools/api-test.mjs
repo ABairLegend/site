@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 const sqlite = new DatabaseSync(":memory:");
 sqlite.exec("PRAGMA foreign_keys=ON");
-for (const m of ["0001_init.sql","0002_admin.sql"]) sqlite.exec(fs.readFileSync(new URL("../d1/migrations/"+m, import.meta.url),"utf8"));
+for (const m of ["0001_init.sql","0002_admin.sql","0003_settings.sql"]) sqlite.exec(fs.readFileSync(new URL("../d1/migrations/"+m, import.meta.url),"utf8"));
 const wrap=(sql,args=[])=>({
   bind:(...a)=>wrap(sql,a),
   first:async()=>sqlite.prepare(sql).get(...args)||null,
@@ -171,6 +171,19 @@ r=await req(AD,"POST","t/profiles",{rows:{role:"teacher"}});ok("no profile inser
 r=await req(AD,"PATCH","t/profiles",{eq:{id:sid},patch:{role:"teacher"}});ok("admin cannot role-patch via table",r.s===403,r);
 // seeded teacher path still works
 r=await req(T,"POST","rpc/teacher_dashboard",{});ok("seeded teacher still ok",r.s===200,r);
+// settings
+r=await req(new Jar(),"GET","settings");ok("settings public read empty",r.s===200&&JSON.stringify(r.j.settings)==="{}"&&r.j.settings,r);
+const NS=new Jar();await req(NS,"POST","auth/register",{phone:"01000000077",password:"password1",fullName:"Settings Student"});
+r=await req(NS,"POST","admin/settings",{values:{vodafone:"01012345678"}});ok("settings non-admin 403",r.s===403,r);
+r=await req(new Jar(),"POST","admin/settings",{values:{vodafone:"01012345678"}});ok("settings anon 401",r.s===401,r);
+r=await req(AD,"POST","admin/settings",{values:{vodafone:"٠١٠١٢٣٤٥٦٧٨",instapay:"Amr@InstaPay",whatsapp:"01012345678",email:"A@B.com",facebook:"facebook.com/amr",tiktok:"https://www.tiktok.com/@amr",note:"  واتساب فقط  "}});
+ok("settings write+normalize",r.s===200&&r.j.settings.vodafone==="01012345678"&&r.j.settings.instapay==="amr@instapay"&&r.j.settings.whatsapp==="+201012345678"&&r.j.settings.email==="a@b.com"&&r.j.settings.facebook==="https://facebook.com/amr"&&r.j.settings.note==="واتساب فقط",r);
+r=await req(new Jar(),"GET","settings");ok("settings public read",r.s===200&&r.j.settings.vodafone==="01012345678"&&Object.keys(r.j.settings).length===7&&r.sc===null,r);
+for(const [k,v] of [["vodafone","123"],["facebook","https://evil.com/x"],["instagram","javascript:alert(1)"],["email","not-mail"],["instapay","a b"],["whatsapp","12"],["bogus","x"],["note","x".repeat(201)]]){
+  r=await req(AD,"POST","admin/settings",{values:{[k]:v}});ok("settings reject "+k,r.s===400,r);}
+r=await req(AD,"POST","admin/settings",{values:{vodafone:"",facebook:""}});ok("settings clear",r.s===200&&!("vodafone" in r.j.settings)&&!("facebook" in r.j.settings)&&r.j.settings.instapay,r);
+r=await req(AD,"POST","admin/settings",{values:{vodafone:"01012345678"}},{headers:{origin:"https://evil.test"}});ok("settings csrf",r.s===403,r);
+r=await req(new Jar(),"GET","settings");ok("settings cleared hidden",!("vodafone" in r.j.settings)&&!("facebook" in r.j.settings),r);
 for(let i=0;i<60;i++) await req(AD,"POST","admin/set-role",{id:sid,role:"student"});
 r=await req(AD,"POST","admin/set-role",{id:sid,role:"student"});ok("admin rate limit",r.s===429,r);
 console.log("pass",pass,"fail",bad);
